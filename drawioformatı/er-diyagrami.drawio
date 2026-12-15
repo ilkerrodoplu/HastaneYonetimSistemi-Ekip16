@@ -1,0 +1,182 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="er-hastane" name="ER Diyagramı">
+    <mxGraphModel dx="1704" dy="943" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2120" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t_islem_kaydi" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#CFFAFE;strokeColor=#0891B2;fontSize=12;fontColor=#0F172A;" value="islem_kaydi" vertex="1">
+          <mxGeometry height="204" width="310" x="50" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c_islem_kaydi" parent="t_islem_kaydi" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fillColor=#ECFEFF;strokeColor=#0891B2;fontSize=11;fontColor=#0F172A;" value="PK id INTEGER&#xa;FK yapan_id INTEGER (NULL = Sistem)&#xa;islem_turu VARCHAR(50) NOT NULL&#xa;tablo_adi VARCHAR(50) NOT NULL&#xa;kayit_id INTEGER (FK degil)&#xa;eski_deger TEXT&#xa;yeni_deger TEXT&#xa;gerekce TEXT&#xa;tarih TIMESTAMP NOT NULL" vertex="1">
+          <mxGeometry height="176" width="310" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_kullanici" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FAE8FF;strokeColor=#C026D3;fontSize=12;fontColor=#0F172A;" value="kullanici" vertex="1">
+          <mxGeometry height="296" width="350" x="460" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="c_kullanici" parent="t_kullanici" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fillColor=#FDF4FF;strokeColor=#C026D3;fontSize=11;fontColor=#0F172A;" value="PK id INTEGER&#xa;ad VARCHAR(100) NOT NULL&#xa;soyad VARCHAR(100) NOT NULL&#xa;eposta VARCHAR(150) UNIQUE NOT NULL&#xa;telefon VARCHAR(20)&#xa;sifre_hash VARCHAR(255)&#xa;sifre_gecici_mi BOOLEAN NOT NULL DEFAULT 0&#xa;gecici_sifre_bitis TIMESTAMP&#xa;dogrulama_kodu VARCHAR(255) (hash)&#xa;kod_bitis TIMESTAMP&#xa;hatali_deneme INTEGER NOT NULL DEFAULT 0&#xa;aktif BOOLEAN NOT NULL DEFAULT 1&#xa;olusturulma_tarihi TIMESTAMP NOT NULL&#xa;UNIQUE INDEX: ux_kullanici_eposta (upper(eposta))" vertex="1">
+          <mxGeometry height="268" width="350" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_poliklinik" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#CCFBF1;strokeColor=#0D9488;fontSize=12;fontColor=#0F172A;" value="poliklinik" vertex="1">
+          <mxGeometry height="136" width="320" x="1110" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c_poliklinik" parent="t_poliklinik" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fillColor=#F0FDFA;strokeColor=#0D9488;fontSize=11;fontColor=#0F172A;" value="PK id INTEGER&#xa;FK brans_id INTEGER NOT NULL&#xa;ad VARCHAR(100) UNIQUE NOT NULL&#xa;konum VARCHAR(150)&#xa;aktif BOOLEAN NOT NULL DEFAULT 1" vertex="1">
+          <mxGeometry height="108" width="320" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_brans" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#CCFBF1;strokeColor=#0D9488;fontSize=12;fontColor=#0F172A;" value="brans" vertex="1">
+          <mxGeometry height="118" width="355" x="1620" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c_brans" parent="t_brans" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fillColor=#F0FDFA;strokeColor=#0D9488;fontSize=11;fontColor=#0F172A;" value="PK id INTEGER&#xa;ad VARCHAR(100) UNIQUE NOT NULL&#xa;randevu_suresi_dk INTEGER NOT NULL CHECK (&gt; 0)&#xa;aktif BOOLEAN NOT NULL DEFAULT 1" vertex="1">
+          <mxGeometry height="90" width="355" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_hasta" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FAE8FF;strokeColor=#C026D3;fontSize=12;fontColor=#0F172A;" value="hasta" vertex="1">
+          <mxGeometry height="154" width="310" x="50" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="c_hasta" parent="t_hasta" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fillColor=#FDF4FF;strokeColor=#C026D3;fontSize=11;fontColor=#0F172A;" value="PK, FK id INTEGER&#xa;hasta_no VARCHAR(50) UNIQUE NOT NULL&#xa;tc_kimlik_no VARCHAR(11) UNIQUE NOT NULL&#xa;dogum_tarihi DATE&#xa;cinsiyet VARCHAR(20)&#xa;adres TEXT" vertex="1">
+          <mxGeometry height="126" width="310" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_personel" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FAE8FF;strokeColor=#C026D3;fontSize=12;fontColor=#0F172A;" value="personel" vertex="1">
+          <mxGeometry height="84" width="280" x="460" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="c_personel" parent="t_personel" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fillColor=#FDF4FF;strokeColor=#C026D3;fontSize=11;fontColor=#0F172A;" value="PK, FK id INTEGER&#xa;sicil_no VARCHAR(50) UNIQUE NOT NULL" vertex="1">
+          <mxGeometry height="56" width="280" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_doktor" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FAE8FF;strokeColor=#C026D3;fontSize=12;fontColor=#0F172A;" value="doktor" vertex="1">
+          <mxGeometry height="118" width="330" x="1110" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="c_doktor" parent="t_doktor" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fillColor=#FDF4FF;strokeColor=#C026D3;fontSize=11;fontColor=#0F172A;" value="PK, FK id INTEGER&#xa;sicil_no VARCHAR(50) UNIQUE NOT NULL&#xa;unvan VARCHAR(50) NOT NULL CHECK (5 unvan)&#xa;FK poliklinik_id INTEGER NOT NULL" vertex="1">
+          <mxGeometry height="90" width="330" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_admin" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FAE8FF;strokeColor=#C026D3;fontSize=12;fontColor=#0F172A;" value="admin" vertex="1">
+          <mxGeometry height="84" width="380" x="1110" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="c_admin" parent="t_admin" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fillColor=#FDF4FF;strokeColor=#C026D3;fontSize=11;fontColor=#0F172A;" value="PK, FK id INTEGER&#xa;admin_tipi VARCHAR(10) NOT NULL CHECK (ADMIN, SUPER)" vertex="1">
+          <mxGeometry height="56" width="380" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_calisma_saati" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#CCFBF1;strokeColor=#0D9488;fontSize=12;fontColor=#0F172A;" value="calisma_saati" vertex="1">
+          <mxGeometry height="206" width="355" x="1620" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="c_calisma_saati" parent="t_calisma_saati" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fillColor=#F0FDFA;strokeColor=#0D9488;fontSize=11;fontColor=#0F172A;" value="PK id INTEGER&#xa;FK doktor_id INTEGER NOT NULL&#xa;gun VARCHAR(15) CHECK (7 gun)&#xa;tarih DATE&#xa;baslangic_saati TIME NOT NULL&#xa;bitis_saati TIME NOT NULL&#xa;CHECK: (gun IS NULL) &lt;&gt; (tarih IS NULL)&#xa;CHECK: bitis_saati &gt; baslangic_saati&#xa;INDEX: ix_calisma_saati_doktor (doktor_id)" vertex="1">
+          <mxGeometry height="178" width="355" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_izin" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#CCFBF1;strokeColor=#0D9488;fontSize=12;fontColor=#0F172A;" value="izin" vertex="1">
+          <mxGeometry height="240" width="445" x="1620" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="c_izin" parent="t_izin" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fillColor=#F0FDFA;strokeColor=#0D9488;fontSize=11;fontColor=#0F172A;" value="PK id INTEGER&#xa;FK doktor_id INTEGER NOT NULL&#xa;baslangic TIMESTAMP NOT NULL&#xa;bitis TIMESTAMP NOT NULL&#xa;aciklama TEXT&#xa;durum VARCHAR(15) NOT NULL CHECK (BEKLIYOR, ONAYLANDI, REDDEDILDI)&#xa;FK karar_veren_id INTEGER (admin.id)&#xa;talep_tarihi TIMESTAMP NOT NULL&#xa;karar_tarihi TIMESTAMP&#xa;CHECK: datetime(baslangic), datetime(bitis) &amp; bitis &gt; baslangic&#xa;INDEX: ix_izin_doktor (doktor_id, baslangic)" vertex="1">
+          <mxGeometry height="212" width="445" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_muayene_notu" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#CFFAFE;strokeColor=#0891B2;fontSize=12;fontColor=#0F172A;" value="muayene_notu" vertex="1">
+          <mxGeometry height="136" width="310" x="50" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="c_muayene_notu" parent="t_muayene_notu" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fillColor=#ECFEFF;strokeColor=#0891B2;fontSize=11;fontColor=#0F172A;" value="PK id INTEGER&#xa;FK randevu_id INTEGER UNIQUE NOT NULL&#xa;not_metni TEXT NOT NULL&#xa;olusturulma_tarihi TIMESTAMP NOT NULL&#xa;guncellenme_tarihi TIMESTAMP" vertex="1">
+          <mxGeometry height="108" width="310" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_randevu" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#CFFAFE;strokeColor=#0891B2;fontSize=12;fontColor=#0F172A;" value="randevu" vertex="1">
+          <mxGeometry height="382" width="445" x="460" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="c_randevu" parent="t_randevu" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fillColor=#ECFEFF;strokeColor=#0891B2;fontSize=11;fontColor=#0F172A;" value="PK id INTEGER&#xa;FK hasta_id INTEGER NOT NULL&#xa;FK doktor_id INTEGER NOT NULL&#xa;baslangic TIMESTAMP NOT NULL&#xa;bitis TIMESTAMP NOT NULL&#xa;durum VARCHAR(20) NOT NULL CHECK (7 durum)&#xa;kanal VARCHAR(10) NOT NULL CHECK (ONLINE, BANKO)&#xa;hasta_notu VARCHAR(500)&#xa;FK olusturan_id INTEGER NOT NULL&#xa;iptal_kaynagi VARCHAR(10) CHECK (HASTA, DOKTOR, ADMIN, SISTEM)&#xa;FK iptal_eden_id INTEGER (NULL = Sistem)&#xa;iptal_nedeni TEXT&#xa;olusturulma_tarihi TIMESTAMP NOT NULL&#xa;guncellenme_tarihi TIMESTAMP&#xa;CHECK: datetime(baslangic), datetime(bitis) &amp; bitis &gt; baslangic&#xa;CHECK: iptal alanlari yalnizca IPTAL_EDILDI iken dolu&#xa;UNIQUE INDEX: ux_randevu_doktor_baslangic (iptal/red haric)&#xa;INDEXES: (doktor_id,basl.), (hasta_id,basl.), (durum,basl.), (basl.)" vertex="1">
+          <mxGeometry height="354" width="445" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_bildirim" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#CFFAFE;strokeColor=#0891B2;fontSize=12;fontColor=#0F172A;" value="bildirim" vertex="1">
+          <mxGeometry height="206" width="480" x="1110" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="c_bildirim" parent="t_bildirim" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fillColor=#ECFEFF;strokeColor=#0891B2;fontSize=11;fontColor=#0F172A;" value="PK id INTEGER&#xa;FK kullanici_id INTEGER NOT NULL&#xa;FK randevu_id INTEGER&#xa;kanal VARCHAR(10) NOT NULL CHECK (EPOSTA, UYGULAMA)&#xa;mesaj TEXT NOT NULL&#xa;gonderim_durumu VARCHAR(30) NOT NULL CHECK (BEKLIYOR, GONDERILDI, HATA)&#xa;okundu_mu BOOLEAN NOT NULL DEFAULT 0&#xa;olusturulma_tarihi TIMESTAMP NOT NULL&#xa;INDEX: ix_bildirim_kullanici (kullanici_id, kanal)" vertex="1">
+          <mxGeometry height="178" width="480" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="r_yapan" edge="1" parent="1" source="t_kullanici" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.38;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="t_islem_kaydi" value="yapan_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_sub_hasta" edge="1" parent="1" source="t_kullanici" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;strokeColor=#7E22CE;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.85;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="t_hasta" value="id (1:0..1)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="205" y="297" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_sub_personel" edge="1" parent="1" source="t_kullanici" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;strokeColor=#7E22CE;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="t_personel" value="id (1:0..1)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_sub_doktor" edge="1" parent="1" source="t_kullanici" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;strokeColor=#7E22CE;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.45;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" target="t_doktor" value="id (1:0..1)">
+          <mxGeometry relative="1" x="-0.15" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="178" />
+              <mxPoint x="1030" y="346" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_sub_admin" edge="1" parent="1" source="t_kullanici" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;strokeColor=#7E22CE;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.62;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="t_admin" value="id (1:0..1)">
+          <mxGeometry relative="1" x="0.2" as="geometry">
+            <Array as="points">
+              <mxPoint x="985" y="229" />
+              <mxPoint x="985" y="652" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_olusturan" edge="1" parent="1" source="t_kullanici" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.92;exitY=1;exitDx=0;exitDy=0;entryX=0.72;entryY=0;entryDx=0;entryDy=0;" target="t_randevu" value="olusturan_id">
+          <mxGeometry relative="1" x="0.1" as="geometry">
+            <Array as="points">
+              <mxPoint x="782" y="550" />
+              <mxPoint x="782" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_iptal_eden" edge="1" parent="1" source="t_kullanici" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.92;exitDx=0;exitDy=0;entryX=0.88;entryY=0;entryDx=0;entryDy=0;" target="t_randevu" value="iptal_eden_id">
+          <mxGeometry relative="1" x="0.15" as="geometry">
+            <Array as="points">
+              <mxPoint x="852" y="317" />
+              <mxPoint x="852" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_bildirim_kul" edge="1" parent="1" source="t_kullanici" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.78;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="t_bildirim" value="kullanici_id">
+          <mxGeometry relative="1" x="0.35" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="276" />
+              <mxPoint x="940" y="897" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_brans" edge="1" parent="1" source="t_brans" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#0F766E;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.45;entryDx=0;entryDy=0;" target="t_poliklinik" value="brans_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_poliklinik" edge="1" parent="1" source="t_poliklinik" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#0F766E;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.48;entryY=0;entryDx=0;entryDy=0;" target="t_doktor" value="poliklinik_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_calisma" edge="1" parent="1" source="t_doktor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#0F766E;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.42;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="t_calisma_saati" value="doktor_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_izin_doktor" edge="1" parent="1" source="t_doktor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#0F766E;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.78;exitDx=0;exitDy=0;entryX=0;entryY=0.18;entryDx=0;entryDy=0;" target="t_izin" value="doktor_id">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1540" y="397" />
+              <mxPoint x="1540" y="588" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_izin_admin" edge="1" parent="1" source="t_admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;" target="t_izin" value="karar_veren_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_hasta_randevu" edge="1" parent="1" source="t_hasta" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.14;entryDx=0;entryDy=0;" target="t_randevu" value="hasta_id">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="205" y="774" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_doktor_randevu" edge="1" parent="1" source="t_doktor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.78;exitDx=0;exitDy=0;entryX=1;entryY=0.18;entryDx=0;entryDy=0;" target="t_randevu" value="doktor_id">
+          <mxGeometry relative="1" x="0.1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1035" y="397" />
+              <mxPoint x="1035" y="789" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_muayene" edge="1" parent="1" source="t_randevu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;strokeColor=#0369A1;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.48;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="t_muayene_notu" value="randevu_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_bildirim_ran" edge="1" parent="1" source="t_randevu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#0369A1;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.72;exitDx=0;exitDy=0;entryX=0;entryY=0.72;entryDx=0;entryDy=0;" target="t_bildirim" value="randevu_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

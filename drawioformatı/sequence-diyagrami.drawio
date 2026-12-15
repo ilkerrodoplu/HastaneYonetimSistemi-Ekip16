@@ -1,0 +1,567 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="sequence-randevu" name="Sequence Diyagramı">
+    <mxGraphModel dx="3721" dy="2061" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2260" pageHeight="1980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p_hasta" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#475569;fontSize=11;fontStyle=1;" value="Hasta" vertex="1">
+          <mxGeometry height="54" width="30" x="45" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p_admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#475569;fontSize=11;fontStyle=1;" value="Admin" vertex="1">
+          <mxGeometry height="54" width="30" x="145" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p_hastactrl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E9D5FF;strokeColor=#9333EA;fontSize=11;fontStyle=1;fontColor=#1E1B4B;" value="HastaController" vertex="1">
+          <mxGeometry height="44" width="130" x="225" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p_adminctrl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E9D5FF;strokeColor=#9333EA;fontSize=11;fontStyle=1;fontColor=#1E1B4B;" value="AdminController" vertex="1">
+          <mxGeometry height="44" width="130" x="380" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p_facade" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E9D5FF;strokeColor=#9333EA;fontSize=11;fontStyle=1;fontColor=#1E1B4B;" value="RandevuFacade" vertex="1">
+          <mxGeometry height="44" width="130" x="540" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p_kural" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E9D5FF;strokeColor=#9333EA;fontSize=11;fontStyle=1;fontColor=#1E1B4B;" value="KuralKontrol&#xa;(zincir)" vertex="1">
+          <mxGeometry height="44" width="140" x="705" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p_kanal" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E9D5FF;strokeColor=#9333EA;fontSize=11;fontStyle=1;fontColor=#1E1B4B;" value="KanalStratejisi&#xa;(OnlineKanal)" vertex="1">
+          <mxGeometry height="44" width="150" x="880" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p_durum" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E9D5FF;strokeColor=#9333EA;fontSize=11;fontStyle=1;fontColor=#1E1B4B;" value="RandevuDurumu&#xa;(State)" vertex="1">
+          <mxGeometry height="44" width="140" x="1065" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p_repo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E9D5FF;strokeColor=#9333EA;fontSize=11;fontStyle=1;fontColor=#1E1B4B;" value="RandevuRepository" vertex="1">
+          <mxGeometry height="44" width="140" x="1240" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p_yayinci" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E9D5FF;strokeColor=#9333EA;fontSize=11;fontStyle=1;fontColor=#1E1B4B;" value="RandevuOlayYayinci" vertex="1">
+          <mxGeometry height="44" width="140" x="1420" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p_islem" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E9D5FF;strokeColor=#9333EA;fontSize=11;fontStyle=1;fontColor=#1E1B4B;" value="IslemKaydiGozlemcisi" vertex="1">
+          <mxGeometry height="44" width="150" x="1600" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p_bildirim" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E9D5FF;strokeColor=#9333EA;fontSize=11;fontStyle=1;fontColor=#1E1B4B;" value="BildirimGozlemcisi" vertex="1">
+          <mxGeometry height="44" width="140" x="1785" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p_fabrika" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E9D5FF;strokeColor=#9333EA;fontSize=11;fontStyle=1;fontColor=#1E1B4B;" value="BildirimFabrikasi" vertex="1">
+          <mxGeometry height="44" width="140" x="1960" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_hasta" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="92" as="sourcePoint" />
+            <mxPoint x="60" y="1930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_admin" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="92" as="sourcePoint" />
+            <mxPoint x="160" y="1930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_hastactrl" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="72" as="sourcePoint" />
+            <mxPoint x="290" y="1930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_adminctrl" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="445" y="72" as="sourcePoint" />
+            <mxPoint x="445" y="1930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_facade" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="605" y="72" as="sourcePoint" />
+            <mxPoint x="605" y="1930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_kural" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="775" y="72" as="sourcePoint" />
+            <mxPoint x="775" y="1930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_kanal" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="955" y="72" as="sourcePoint" />
+            <mxPoint x="955" y="1930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_durum" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1135" y="72" as="sourcePoint" />
+            <mxPoint x="1135" y="1930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_repo" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1310" y="72" as="sourcePoint" />
+            <mxPoint x="1310" y="1930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_yayinci" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1490" y="72" as="sourcePoint" />
+            <mxPoint x="1490" y="1930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_islem" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1675" y="72" as="sourcePoint" />
+            <mxPoint x="1675" y="1930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_bildirim" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1855" y="72" as="sourcePoint" />
+            <mxPoint x="1855" y="1930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_fabrika" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;dashPattern=4 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2030" y="72" as="sourcePoint" />
+            <mxPoint x="2030" y="1930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1_banner" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontSize=12;fontStyle=1;align=left;spacingLeft=10;fontColor=#1E1B4B;" value="Senaryo 1: Hasta online randevu alır" vertex="1">
+          <mxGeometry height="28" width="950" x="25" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_alt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748B;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="575" width="2190" x="30" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_alt_tag" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=10;fontStyle=1;fontColor=#0F172A;" value="alt" vertex="1">
+          <mxGeometry height="22" width="44" x="30" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_alt_g1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#991B1B;fillColor=#FFFFFF;" value="[kural, sınır veya eşzamanlı çakışma ihlali]" vertex="1">
+          <mxGeometry height="20" width="290" x="82" y="396" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_alt_div" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#64748B;dashPattern=6 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="532" as="sourcePoint" />
+            <mxPoint x="2220" y="532" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1_alt_g2" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#166534;fillColor=#FFFFFF;" value="[tüm kurallar geçti]" vertex="1">
+          <mxGeometry height="20" width="160" x="82" y="538" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s1_hctrl" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="795" width="10" x="285" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s1_facade" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="728" width="10" x="600" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s1_kural" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="165" width="10" x="770" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s1_kanal1" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="24" width="10" x="950" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s1_repo1" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="24" width="10" x="1305" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s1_kanal2" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="36" width="10" x="950" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s1_repo2" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="36" width="10" x="1305" y="646" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s1_yayinci" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="168" width="10" x="1485" y="718" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s1_islem" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="1670" y="748" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s1_bildirim" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="72" width="10" x="1850" y="808" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s1_fabrika" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="44" width="10" x="2025" y="838" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="1: POST /hasta/randevu-al (gizliDoktorId, baslangic, hastaNotu)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="60" y="155" as="sourcePoint" />
+            <mxPoint x="285" y="155" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="2: hastaRandevuAl(hasta, doktorId, baslangic, hastaNotu)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="295" y="190" as="sourcePoint" />
+            <mxPoint x="600" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;align=left;spacingLeft=6;" value="3: aktif hasta &amp; şikâyet notu kontrolü; doktor bulunur; bitis = baslangic + brans suresi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="218" />
+              <mxPoint x="650" y="250" />
+            </Array>
+            <mxPoint x="610" y="218" as="sourcePoint" />
+            <mxPoint x="610" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="4: kontrolEt(talep) [Aktif &gt; CalismaSaati &gt; Slot &gt; Izin &gt; Cakisma &gt; TarihSiniri]">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="610" y="282" as="sourcePoint" />
+            <mxPoint x="770" y="282" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="5: kanalKurali(talep) [online: en az 12 saat sonrası]">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="610" y="320" as="sourcePoint" />
+            <mxPoint x="950" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="6: hastaCakisanVarMi(...) &amp; aktifRandevuSayisi(...) [en fazla 5 aktif]">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="610" y="358" as="sourcePoint" />
+            <mxPoint x="1305" y="358" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#991B1B;fontSize=10;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="7: KuralIhlaliException (veya sınır / çakışma hatası)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="770" y="440" as="sourcePoint" />
+            <mxPoint x="610" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#991B1B;fontSize=10;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="8: hata mesajı (flash hata)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="600" y="474" as="sourcePoint" />
+            <mxPoint x="295" y="474" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#991B1B;fontSize=10;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="9: hata mesajı göster">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="285" y="508" as="sourcePoint" />
+            <mxPoint x="60" y="508" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="10: baslangicDurumu()">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="610" y="576" as="sourcePoint" />
+            <mxPoint x="950" y="576" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="11: OnayBekliyor">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="950" y="610" as="sourcePoint" />
+            <mxPoint x="610" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="12: save(randevu) [tekil indeks eşzamanlı çakışmayı önler]">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="610" y="646" as="sourcePoint" />
+            <mxPoint x="1305" y="646" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m13" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="13: randevu (id)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1305" y="680" as="sourcePoint" />
+            <mxPoint x="610" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="14: olayYayinla(OLUSTURULDU)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="610" y="718" as="sourcePoint" />
+            <mxPoint x="1485" y="718" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m15" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="15: olayGerceklesti(olay)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1495" y="748" as="sourcePoint" />
+            <mxPoint x="1670" y="748" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m16" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;align=left;spacingLeft=6;" value="16: islem_kaydi yaz">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1715" y="762" />
+              <mxPoint x="1715" y="788" />
+            </Array>
+            <mxPoint x="1680" y="762" as="sourcePoint" />
+            <mxPoint x="1680" y="788" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m17" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="17: olayGerceklesti(olay)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1495" y="808" as="sourcePoint" />
+            <mxPoint x="1850" y="808" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m18" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="18: bildir(hasta, olay) [her fabrika]">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1860" y="838" as="sourcePoint" />
+            <mxPoint x="2025" y="838" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m19" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;align=left;spacingLeft=6;" value="19: şablon + gönderici&#xa;bildirim kaydı; e-posta commit sonrası">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2065" y="852" />
+              <mxPoint x="2065" y="880" />
+            </Array>
+            <mxPoint x="2035" y="852" as="sourcePoint" />
+            <mxPoint x="2035" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m20" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#166534;fontSize=10;fontColor=#166534;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="20: randevu">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="600" y="916" as="sourcePoint" />
+            <mxPoint x="295" y="916" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m21" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#166534;fontSize=10;fontColor=#166534;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="21: Randevu talebiniz alındı (Onay Bekliyor)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="285" y="948" as="sourcePoint" />
+            <mxPoint x="60" y="948" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2_banner" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontSize=12;fontStyle=1;align=left;spacingLeft=10;fontColor=#1E1B4B;" value="Senaryo 2: Admin randevuyu onaylar" vertex="1">
+          <mxGeometry height="28" width="950" x="25" y="1008" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_alt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748B;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="670" width="2095" x="125" y="1235" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_alt_tag" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=10;fontStyle=1;fontColor=#0F172A;" value="alt" vertex="1">
+          <mxGeometry height="22" width="44" x="125" y="1235" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_alt_g1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#991B1B;fillColor=#FFFFFF;" value="[pasif kayıt, geçmiş saat veya onaylı izin]" vertex="1">
+          <mxGeometry height="20" width="280" x="176" y="1236" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_alt_div1" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#64748B;dashPattern=6 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="125" y="1365" as="sourcePoint" />
+            <mxPoint x="2220" y="1365" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2_alt_g2" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#991B1B;fillColor=#FFFFFF;" value="[onay kuralları geçti, durum OnayBekliyor değil]" vertex="1">
+          <mxGeometry height="20" width="310" x="176" y="1371" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_alt_div2" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#64748B;dashPattern=6 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="125" y="1528" as="sourcePoint" />
+            <mxPoint x="2220" y="1528" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2_alt_g3" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#166534;fillColor=#FFFFFF;" value="[kurallar ve durum geçişi geçerli]" vertex="1">
+          <mxGeometry height="20" width="240" x="176" y="1534" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s2_actrl" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="825" width="10" x="440" y="1062" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s2_facade" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="758" width="10" x="600" y="1096" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s2_repo" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="36" width="10" x="1305" y="1132" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s2_kural" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="78" width="10" x="770" y="1202" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s2_durum1" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="36" width="10" x="1130" y="1408" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s2_durum2" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="74" width="10" x="1130" y="1572" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s2_yayinci" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="145" width="10" x="1485" y="1682" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s2_islem" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="1670" y="1708" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s2_bildirim" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="64" width="10" x="1850" y="1760" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s2_fabrika" parent="1" style="rounded=0;fillColor=#FAF5FF;strokeColor=#7E22CE;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="2025" y="1786" as="geometry" />
+        </mxCell>
+        <mxCell id="m22" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="22: POST /admin/randevular/{gizliId}/onayla">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="160" y="1062" as="sourcePoint" />
+            <mxPoint x="440" y="1062" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m23" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="23: onayla(admin, randevuId)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="450" y="1096" as="sourcePoint" />
+            <mxPoint x="600" y="1096" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m24" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="24: findById(randevuId)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="610" y="1132" as="sourcePoint" />
+            <mxPoint x="1305" y="1132" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m25" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="25: randevu">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1305" y="1166" as="sourcePoint" />
+            <mxPoint x="610" y="1166" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m26" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="26: onayKurallari.kontrolEt(talep) [Aktif &gt; TarihSiniri &gt; Izin]">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="610" y="1204" as="sourcePoint" />
+            <mxPoint x="770" y="1204" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m27" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#991B1B;fontSize=10;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="27: KuralIhlaliException">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="770" y="1278" as="sourcePoint" />
+            <mxPoint x="610" y="1278" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m28" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#991B1B;fontSize=10;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="28: hata mesajı (flash hata)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="600" y="1312" as="sourcePoint" />
+            <mxPoint x="450" y="1312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m29" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#991B1B;fontSize=10;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="29: hata mesajı göster">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="440" y="1344" as="sourcePoint" />
+            <mxPoint x="160" y="1344" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m30" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="30: onayla(randevu)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="610" y="1408" as="sourcePoint" />
+            <mxPoint x="1130" y="1408" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m31" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#991B1B;fontSize=10;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="31: GecersizDurumGecisiException">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1130" y="1442" as="sourcePoint" />
+            <mxPoint x="610" y="1442" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m32" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#991B1B;fontSize=10;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="32: hata mesajı (flash hata)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="600" y="1476" as="sourcePoint" />
+            <mxPoint x="450" y="1476" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m33" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#991B1B;fontSize=10;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="33: hata mesajı göster">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="440" y="1508" as="sourcePoint" />
+            <mxPoint x="160" y="1508" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m34" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="34: onayla(randevu)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="610" y="1572" as="sourcePoint" />
+            <mxPoint x="1130" y="1572" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m35" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;align=left;spacingLeft=6;" value="35: randevu.setDurum(new Planlandi())">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1175" y="1588" />
+              <mxPoint x="1175" y="1616" />
+            </Array>
+            <mxPoint x="1140" y="1588" as="sourcePoint" />
+            <mxPoint x="1140" y="1616" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m36" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="36: void (değişiklik transaction sonunda kaydedilir)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1130" y="1644" as="sourcePoint" />
+            <mxPoint x="610" y="1644" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m37" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="37: olayYayinla(ONAYLANDI)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="610" y="1682" as="sourcePoint" />
+            <mxPoint x="1485" y="1682" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m38" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="38: olayGerceklesti(olay)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1495" y="1708" as="sourcePoint" />
+            <mxPoint x="1670" y="1708" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m39" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;align=left;spacingLeft=6;" value="39: islem_kaydi yaz">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1715" y="1720" />
+              <mxPoint x="1715" y="1744" />
+            </Array>
+            <mxPoint x="1680" y="1720" as="sourcePoint" />
+            <mxPoint x="1680" y="1744" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m40" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="40: olayGerceklesti(olay)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1495" y="1760" as="sourcePoint" />
+            <mxPoint x="1850" y="1760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m41" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="41: bildir(hasta, olay) [her fabrika]">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1860" y="1786" as="sourcePoint" />
+            <mxPoint x="2025" y="1786" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m42" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#1E293B;fontSize=10;labelBackgroundColor=#FFFFFF;align=left;spacingLeft=6;" value="42: şablon + gönderici&#xa;bildirim kaydı; e-posta commit sonrası">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2065" y="1798" />
+              <mxPoint x="2065" y="1824" />
+            </Array>
+            <mxPoint x="2035" y="1798" as="sourcePoint" />
+            <mxPoint x="2035" y="1824" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m43" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#166534;fontSize=10;fontColor=#166534;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="43: onaylandı (void)">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="600" y="1854" as="sourcePoint" />
+            <mxPoint x="450" y="1854" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m44" edge="1" parent="1" style="endArrow=open;dashed=1;strokeColor=#166534;fontSize=10;fontColor=#166534;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" value="44: Randevu onaylandı; hastaya bildirim gitti">
+          <mxGeometry relative="1" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="440" y="1886" as="sourcePoint" />
+            <mxPoint x="160" y="1886" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
