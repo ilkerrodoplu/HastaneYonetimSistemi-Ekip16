@@ -79,8 +79,3 @@ Veriler proje kökündeki `hastane.db` dosyasındadır; şema `src/main/resource
 Tarih sütunları SQL'in kendi türleridir: `DATE` (`2026-12-13`), `TIME` (`09:00:00`), `TIMESTAMP` (`2026-12-13 09:00:00`).
 
 Uygulama açılırken "Veritabanı dosyası eski tarih biçiminde" hatası verirse uygulamayı durdurun, `hastane.db` dosyasını silin ya da adını değiştirin ve yeniden başlatın.
-
-## Belgeler
-
-- [docs/TASARIM.md](docs/TASARIM.md): kararlar, kurallar, sınıf yapısı, veri modeli
-- [docs/EKRANLAR.md](docs/EKRANLAR.md): sayfalar, adresler, parametreler
