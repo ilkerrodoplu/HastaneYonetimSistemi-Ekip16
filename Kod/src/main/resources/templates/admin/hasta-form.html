@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas(${hasta == null} ? 'Yeni hasta' : 'Hasta kartı')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: adminMenu('hastalar')}"></nav>
+<main id="icerik" class="container h-main h-main--820">
+    <a class="h-breadcrumb" th:href="@{/admin/hastalar}">&larr; Hasta aramaya dön</a>
+
+    <div class="h-page-head">
+        <div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h1 class="h-page-title" th:text="${hasta == null} ? 'Yeni Hasta Kaydı' : ${hasta.ad + ' ' + hasta.soyad}">Hasta</h1>
+                <span th:if="${hasta != null}" class="h-pill h-pill-teal h-pill-nodot tabular-nums" th:text="${hasta.hastaNo}">H00000000</span>
+                <th:block th:if="${hasta != null}">
+                    <span th:replace="~{parcalar/sayfa :: aktifRozeti(${hasta.aktif})}"></span>
+                </th:block>
+            </div>
+            <p class="h-page-sub"
+               th:text="${hasta == null} ? 'Hesap şifresiz açılır; geçici şifre e-postasına gönderilir.' : 'Yönetici olarak kimlik, TC kimlik numarası ve iletişim bilgilerini düzeltebilirsiniz.'"></p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            <form th:if="${hasta != null and hasta.aktif and hasta.sifreGeciciMi}" method="post"
+                  th:action="@{/admin/hastalar/{id}/gecici-sifre(id=${@gizli.gizle('hasta', hasta.id)})}"
+                  data-confirm="Eski geçici şifre geçersiz olacak ve e-postaya yenisi gönderilecek. Devam edilsin mi?">
+                <button type="submit" class="btn btn-soft btn-sm">Geçici şifreyi yenile</button>
+            </form>
+            <form th:if="${hasta != null}" th:action="@{/admin/hastalar/{id}/aktif(id=${@gizli.gizle('hasta', hasta.id)})}" method="post"
+                  th:attr="data-confirm=${hasta.aktif} ? 'Hasta hesabı pasife alınsın mı? Pasif hesap giriş yapamaz ve randevu alamaz.' : 'Hasta hesabı yeniden aktifleştirilsin mi?'">
+                <input type="hidden" name="aktif" th:value="${!hasta.aktif}">
+                <button type="submit" class="btn btn-sm"
+                        th:classappend="${hasta.aktif} ? 'btn-soft-danger' : 'btn-soft-success'"
+                        th:text="${hasta.aktif} ? 'Hesabı pasife al' : 'Hesabı aktifleştir'">Pasife al</button>
+            </form>
+        </div>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+    <div th:replace="~{parcalar/sayfa :: hatalar}"></div>
+
+    <section class="h-card h-card-elevated">
+        <div class="h-card-body p-4">
+            <form th:action="${hasta == null} ? @{/admin/hastalar} : @{/admin/hastalar/{id}(id=${@gizli.gizle('hasta', hasta.id)})}"
+                  th:object="${form}" method="post">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label for="ad" class="form-label">Ad</label>
+                        <input id="ad" th:field="*{ad}" class="form-control" maxlength="100" required>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="soyad" class="form-label">Soyad</label>
+                        <input id="soyad" th:field="*{soyad}" class="form-control" maxlength="100" required>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="eposta" class="form-label">E-posta</label>
+                        <input type="email" id="eposta" th:field="*{eposta}" class="form-control" maxlength="150" required>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="tcKimlikNo" class="form-label">TC kimlik no</label>
+                        <input id="tcKimlikNo" th:field="*{tcKimlikNo}" class="form-control tabular-nums"
+                               inputmode="numeric" pattern="[1-9][0-9]{10}" maxlength="11" required>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="telefon" class="form-label">Telefon <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                        <input type="tel" id="telefon" th:field="*{telefon}" class="form-control" maxlength="20">
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="dogumTarihi" class="form-label">Doğum tarihi <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                        <input type="date" id="dogumTarihi" th:field="*{dogumTarihi}" class="form-control tabular-nums">
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="cinsiyet" class="form-label">Cinsiyet <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                        <select id="cinsiyet" th:field="*{cinsiyet}" class="form-select">
+                            <option value="">Belirtilmedi</option>
+                            <option value="KADIN">Kadın</option>
+                            <option value="ERKEK">Erkek</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label for="adres" class="form-label">Adres <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                        <textarea id="adres" th:field="*{adres}" class="form-control" rows="3" maxlength="500"></textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <a th:href="@{/admin/hastalar}" class="btn btn-soft">Vazgeç</a>
+                    <button type="submit" class="btn btn-primary px-4"
+                            th:text="${hasta == null} ? 'Hastayı kaydet' : 'Değişiklikleri kaydet'">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

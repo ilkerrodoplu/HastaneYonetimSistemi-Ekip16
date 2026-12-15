@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Randevu ayrıntısı')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: doktorMenu('takvim')}"></nav>
+<main id="icerik" class="container h-main h-main--1020">
+    <a class="h-breadcrumb" th:href="@{/doktor(tarih=${randevu.baslangic.toLocalDate()})}">
+        &larr; Günlük takvime dön
+    </a>
+
+    <div class="h-page-head">
+        <div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h1 class="h-page-title" th:text="${randevu.hasta.ad + ' ' + randevu.hasta.soyad}">Hasta Ad Soyad</h1>
+                <span th:replace="~{parcalar/sayfa :: durumRozeti(${randevu.durum.kod}, ${randevu.durum.etiket})}"></span>
+            </div>
+            <p class="h-page-sub tabular-nums">
+                <span th:text="${#temporals.format(randevu.baslangic, 'dd.MM.yyyy')}">14.12.2026</span>
+                &middot;
+                <strong class="text-dark" th:text="${#temporals.format(randevu.baslangic, 'HH:mm') + ' – ' + #temporals.format(randevu.bitis, 'HH:mm')}">10:00 – 10:20</strong>
+            </p>
+        </div>
+
+        <!-- Duruma göre hızlı işlemler -->
+        <div class="d-flex flex-wrap gap-2">
+            <form th:if="${randevu.durum.kod == 'PLANLANDI' and gunGeldi}"
+                  th:action="@{/doktor/randevular/{id}/geldi(id=${@gizli.gizle('randevu', randevu.id)})}" method="post">
+                <button type="submit" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+                    Hasta Geldi
+                </button>
+            </form>
+            <form th:if="${randevu.durum.kod == 'PLANLANDI' and saatGeldi}"
+                  th:action="@{/doktor/randevular/{id}/gelmedi(id=${@gizli.gizle('randevu', randevu.id)})}" method="post"
+                  data-confirm="Hasta gelmedi olarak işaretlensin mi? Bu işlem geri alınamaz.">
+                <button type="submit" class="btn btn-soft">Gelmedi</button>
+            </form>
+            <form th:if="${randevu.durum.kod == 'GELDI'}"
+                  th:action="@{/doktor/randevular/{id}/tamamla(id=${@gizli.gizle('randevu', randevu.id)})}" method="post">
+                <button type="submit" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Muayeneyi Tamamla
+                </button>
+            </form>
+            <button th:if="${randevu.durum.saatDegistirilebilir()}"
+                    type="button" class="btn btn-soft-danger" data-bs-toggle="modal" data-bs-target="#doktorIptalModal">
+                Randevuyu İptal Et
+            </button>
+        </div>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <div class="row g-4">
+        <!-- Sol kolon: Hasta ve randevu bilgileri -->
+        <div class="col-lg-4">
+            <section class="h-card h-card-elevated mb-4">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">Hasta Bilgileri</h2>
+                </div>
+                <div class="h-card-body">
+                    <dl class="row gy-2 mb-0 small">
+                        <dt class="col-5 text-secondary fw-medium">Ad soyad</dt>
+                        <dd class="col-7 mb-0 fw-semibold text-dark" th:text="${randevu.hasta.ad + ' ' + randevu.hasta.soyad}">Ad Soyad</dd>
+
+                        <dt class="col-5 text-secondary fw-medium">Hasta no</dt>
+                        <dd class="col-7 mb-0 tabular-nums fw-medium text-dark" th:text="${randevu.hasta.hastaNo}">H00000000</dd>
+
+                        <dt class="col-5 text-secondary fw-medium">Telefon</dt>
+                        <dd class="col-7 mb-0 tabular-nums text-dark"
+                            th:text="${randevu.hasta.telefon != null and !#strings.isEmpty(randevu.hasta.telefon) ? randevu.hasta.telefon : '-'}">-</dd>
+
+                        <dt class="col-5 text-secondary fw-medium">Randevu kanalı</dt>
+                        <dd class="col-7 mb-0"><span th:replace="~{parcalar/sayfa :: kanalRozeti(${randevu.kanal})}"></span></dd>
+                    </dl>
+                </div>
+            </section>
+
+            <!-- İptal bilgisi varsa -->
+            <section th:if="${randevu.durum.kod == 'IPTAL_EDILDI'}" class="h-card h-card--danger">
+                <div class="h-card-head">
+                    <h2 class="h-card-title text-danger">İptal Bilgisi</h2>
+                </div>
+                <div class="h-card-body small">
+                    <div class="mb-2">
+                        <span class="text-secondary">İptal kaynağı:</span>
+                        <strong class="text-dark ms-1">
+                            <th:block th:if="${randevu.iptalKaynagi != null}">
+                                <span th:replace="~{parcalar/sayfa :: iptalKaynagiMetni(${randevu.iptalKaynagi})}"></span>
+                            </th:block>
+                            <span th:if="${randevu.iptalKaynagi == null}">-</span>
+                        </strong>
+                    </div>
+                    <div>
+                        <span class="text-secondary">Gerekçe:</span>
+                        <div class="text-dark mt-1"
+                             th:text="${randevu.iptalNedeni != null and !#strings.isEmpty(randevu.iptalNedeni) ? randevu.iptalNedeni : 'Belirtilmemiş.'}"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sağ kolon: Şikâyet ve muayene notu -->
+        <div class="col-lg-8 d-flex flex-column gap-4">
+            <section class="h-card h-card-elevated">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">Hasta Şikâyet Notu</h2>
+                    <span class="small text-secondary">Salt okunur</span>
+                </div>
+                <div class="h-card-body">
+                    <div th:if="${sikayetNotu != null and !#strings.isEmpty(sikayetNotu)}"
+                         class="h-note-box" th:text="${sikayetNotu}">Şikâyet metni</div>
+                    <p th:unless="${sikayetNotu != null and !#strings.isEmpty(sikayetNotu)}"
+                       class="text-secondary small mb-0">Hasta randevu alırken şikâyet notu eklememiş.</p>
+                </div>
+            </section>
+
+            <section class="h-card h-card-elevated">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">Muayene Notu</h2>
+                    <span class="h-pill h-pill-nodot"
+                          th:classappend="${notYazilabilir} ? 'h-pill-emerald' : 'h-pill-slate'"
+                          th:text="${notYazilabilir} ? 'Düzenlenebilir' : 'Kilitli'">Durum</span>
+                </div>
+                <div class="h-card-body">
+                    <form th:if="${notYazilabilir}" th:action="@{/doktor/randevular/{id}/not(id=${@gizli.gizle('randevu', randevu.id)})}" method="post">
+                        <div class="mb-3">
+                            <label for="metin" class="form-label">Klinik değerlendirme ve muayene notu</label>
+                            <textarea id="metin" name="metin" class="form-control" rows="6" maxlength="2000" required
+                                      placeholder="Bulgular, tanı, öneriler ve takip notlarını buraya yazın..."
+                                      th:text="${muayeneNotu}"></textarea>
+                            <div class="form-text">Bu not yalnızca sizin ve hastanın erişimine açıktır; personel ve yönetim göremez.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span th:text="${muayeneNotu != null and !#strings.isEmpty(muayeneNotu)} ? 'Notu güncelle' : 'Muayene notunu kaydet'">Kaydet</span>
+                        </button>
+                    </form>
+
+                    <div th:unless="${notYazilabilir}">
+                        <div th:if="${muayeneNotu != null and !#strings.isEmpty(muayeneNotu)}"
+                             class="h-note-box mb-3" th:text="${muayeneNotu}"></div>
+                        <p class="text-secondary small mb-0">
+                            Muayene notu yalnızca <strong>Geldi</strong> veya <strong>Tamamlandı</strong> durumundaki randevulara yazılabilir.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<!-- Doktor İptal Modalı -->
+<div th:if="${randevu.durum.saatDegistirilebilir()}"
+     class="modal fade" id="doktorIptalModal" tabindex="-1" aria-labelledby="doktorIptalBaslik" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form th:action="@{/doktor/randevular/{id}/iptal(id=${@gizli.gizle('randevu', randevu.id)})}" method="post">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-bold" id="doktorIptalBaslik">Randevuyu İptal Et</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-secondary mb-3">
+                        Bu randevu iptal edildiğinde hastaya otomatik olarak bildirim ve e-posta gönderilir.
+                    </p>
+                    <label for="iptalNeden" class="form-label">İptal gerekçesi <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                    <textarea id="iptalNeden" name="neden" class="form-control" rows="3" maxlength="500"
+                              placeholder="Hastaya iletilecek kısa açıklama..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Vazgeç</button>
+                    <button type="submit" class="btn btn-danger">İptali onayla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

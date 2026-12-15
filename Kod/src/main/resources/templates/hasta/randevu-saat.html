@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Randevu saatini değiştir')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: hastaMenu('randevular')}"></nav>
+<main id="icerik" class="container h-main h-main--narrow" th:with="gizliId=${@gizli.gizle('randevu', randevu.id)}">
+    <a class="h-breadcrumb" th:href="@{/hasta}">&larr; Randevularıma dön</a>
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Randevu Saatini Değiştir</h1>
+            <p class="h-page-sub">Aynı doktordan başka bir saat seçin. Yeni saat hastane onayından sonra kesinleşir.</p>
+        </div>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+    <section th:replace="~{parcalar/saat-degistir :: form(${'/hasta/randevular/' + gizliId + '/saat'}, '/hasta')}"></section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

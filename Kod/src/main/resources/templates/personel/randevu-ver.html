@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Randevu ver')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: personelMenu('randevu-ver')}"></nav>
+<main id="icerik" class="container h-main">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Bankodan Randevu Ver</h1>
+            <p class="h-page-sub">Hasta, doktor ve uygun saati seçin. Banko randevuları doğrudan Planlandı olarak kaydedilir.</p>
+        </div>
+        <a th:href="@{/personel}" class="btn btn-soft btn-sm">Günün randevuları</a>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <!-- Adım 1: Seçili Hasta Banner -->
+    <section class="h-card h-card-elevated mb-4">
+        <div class="h-card-body py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div th:if="${hasta != null}" class="d-flex align-items-center gap-3">
+                <span class="h-avatar" th:text="${#strings.substring(hasta.ad,0,1) + #strings.substring(hasta.soyad,0,1)}">HS</span>
+                <div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="small text-secondary h-overline">Seçili Hasta</span>
+                        <span class="h-pill h-pill-teal h-pill-nodot tabular-nums" th:text="${hasta.hastaNo}">H00000000</span>
+                    </div>
+                    <div class="fw-bold text-dark">
+                        <span th:text="${hasta.ad + ' ' + hasta.soyad}">Ad Soyad</span>
+                        <span class="text-secondary fw-normal small ms-2 tabular-nums" th:text="${'TC: ' + hasta.tcMaskeli}">TC: 123******01</span>
+                        <span class="text-secondary fw-normal small ms-2 tabular-nums"
+                              th:if="${hasta.telefon != null and !#strings.isEmpty(hasta.telefon)}"
+                              th:text="${'· ' + hasta.telefon}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${hasta == null}" class="d-flex align-items-center gap-3">
+                <div class="h-kpi-icon h-kpi-icon--sm amber">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div>
+                    <div class="fw-bold text-dark">Önce hasta seçin</div>
+                    <div class="small text-secondary">Randevu oluşturmak için kayıtlı bir hastayı arayın veya yeni hasta ekleyin.</div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-primary btn-sm" th:href="@{/personel/hastalar}"
+                   th:text="${hasta != null} ? 'Hastayı değiştir' : 'Hasta ara'">Hasta ara</a>
+                <a class="btn btn-soft btn-sm" th:href="@{/personel/hastalar/yeni}">Yeni hasta kaydı</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="row g-4">
+        <!-- Adım 2: Doktor Seçimi -->
+        <section class="col-lg-5">
+            <div class="h-card h-card-elevated h-100">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">
+                        <span class="h-pill h-pill-teal h-pill-nodot">1</span>
+                        Doktor Seçin
+                    </h2>
+                </div>
+                <div class="h-card-body">
+                    <form th:action="@{/personel/randevu-ver}" method="get" class="row g-2 mb-3">
+                        <input th:if="${hasta != null}" type="hidden" name="hastaId" th:value="${@gizli.gizle('hasta', hasta.id)}">
+                        <div class="col-sm-6">
+                            <label for="bransId" class="form-label">Branş</label>
+                            <select id="bransId" name="bransId" class="form-select" data-auto-submit="true">
+                                <option value="">Tüm branşlar</option>
+                                <option th:each="b : ${branslar}" th:value="${@gizli.gizle('brans', b.id)}" th:text="${b.ad}"
+                                        th:selected="${b.id == bransId}">Dahiliye</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="ara" class="form-label">Doktor adı</label>
+                            <input type="search" id="ara" name="ara" th:value="${ara}" class="form-control" placeholder="Ad veya soyad">
+                        </div>
+                        <div class="col-12 d-flex gap-2">
+                            <button type="submit" class="btn btn-outline-primary btn-sm">Doktor ara</button>
+                            <a th:if="${bransId != null or (ara != null and !#strings.isEmpty(ara))}"
+                               th:href="@{/personel/randevu-ver(hastaId=${hasta != null ? @gizli.gizle('hasta', hasta.id) : null})}"
+                               class="btn btn-soft btn-sm">Temizle</a>
+                        </div>
+                    </form>
+
+                    <div th:if="${#lists.isEmpty(doktorlar)}" class="h-empty py-4">
+                        <p class="small mb-0">Uygun doktor bulunamadı.</p>
+                    </div>
+
+                    <div class="d-flex flex-column gap-2" th:unless="${#lists.isEmpty(doktorlar)}">
+                        <a th:each="d : ${doktorlar}" class="h-doc-item"
+                           th:classappend="${doktor != null and doktor.id == d.id} ? 'active'"
+                           th:href="@{/personel/randevu-ver(hastaId=${hasta != null ? @gizli.gizle('hasta', hasta.id) : null}, bransId=${@gizli.gizle('brans', bransId)}, ara=${ara}, doktorId=${@gizli.gizle('doktor', d.id)})}">
+                            <span class="h-avatar" aria-hidden="true"
+                                  th:text="${#strings.substring(d.ad,0,1) + #strings.substring(d.soyad,0,1)}">DR</span>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="fw-semibold text-truncate" th:text="${d.tamAd}">Uzm. Dr. Ad Soyad</div>
+                                <div class="small text-secondary text-truncate"
+                                     th:text="${d.poliklinik.brans.ad + ' · ' + d.poliklinik.ad}">Dahiliye · Dahiliye 1</div>
+                            </div>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-secondary flex-shrink-0"><polyline points="9 18 15 12 9 6"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Adım 3: Gün ve Saat Seçimi -->
+        <section class="col-lg-7">
+            <div class="h-card h-card-elevated h-100">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">
+                        <span class="h-pill h-pill-teal h-pill-nodot">2</span>
+                        Gün ve Saat Seçin
+                    </h2>
+                </div>
+                <div class="h-card-body">
+                    <div th:if="${doktor == null}" class="h-empty py-5">
+                        <div class="h-empty-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                        </div>
+                        <p class="fw-semibold text-dark mb-1">Doktor seçimi bekleniyor</p>
+                        <p class="small mb-0">Boş randevu saatlerini görmek için soldan bir doktor seçin.</p>
+                    </div>
+
+                    <div th:if="${doktor != null}">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 rounded-3 mb-4 h-soft-panel">
+                            <div>
+                                <div class="fw-bold text-dark" th:text="${doktor.tamAd}">Uzm. Dr. Ad Soyad</div>
+                                <div class="small text-secondary"
+                                     th:text="${doktor.poliklinik.brans.ad + ' · ' + doktor.poliklinik.ad}">Dahiliye · Dahiliye 1</div>
+                            </div>
+                            <span class="h-pill h-pill-emerald h-pill-nodot">Doğrudan Planlandı</span>
+                        </div>
+
+                        <form th:action="@{/personel/randevu-ver}" method="get" class="d-flex flex-wrap gap-2 align-items-end mb-4">
+                            <input th:if="${hasta != null}" type="hidden" name="hastaId" th:value="${@gizli.gizle('hasta', hasta.id)}">
+                            <input type="hidden" name="bransId" th:value="${@gizli.gizle('brans', bransId)}">
+                            <input type="hidden" name="ara" th:value="${ara}">
+                            <input type="hidden" name="doktorId" th:value="${@gizli.gizle('doktor', doktor.id)}">
+                            <div>
+                                <label for="tarih" class="form-label">Tarih</label>
+                                <input type="date" id="tarih" name="tarih" class="form-control tabular-nums" th:value="${tarih}"
+                                       th:min="${enErken}" th:max="${enGec}" data-auto-submit="true" required>
+                            </div>
+                            <button type="submit" class="btn btn-outline-primary">Saatleri göster</button>
+                        </form>
+
+                        <div th:if="${#lists.isEmpty(saatler)}" class="h-empty h-empty--alt py-4 border rounded-3">
+                            <p class="fw-semibold text-dark mb-1">Bu gün için boş saat yok</p>
+                            <p class="small mb-0">Başka bir tarih seçebilirsiniz.</p>
+                        </div>
+
+                        <div th:unless="${#lists.isEmpty(saatler)}">
+                            <form th:if="${hasta != null}" th:action="@{/personel/randevu-ver}" method="post">
+                                <input type="hidden" name="hastaId" th:value="${@gizli.gizle('hasta', hasta.id)}">
+                                <input type="hidden" name="doktorId" th:value="${@gizli.gizle('doktor', doktor.id)}">
+                                <fieldset class="mb-4">
+                                    <legend class="form-label mb-2">Uygun saatler (banko)</legend>
+                                    <div class="h-slots">
+                                        <th:block th:each="s, i : ${saatler}">
+                                            <input type="radio" class="btn-check" name="baslangic" th:id="${'bsaat' + i.index}"
+                                                   th:value="${s}" autocomplete="off" required>
+                                            <label class="h-slot-label" th:for="${'bsaat' + i.index}"
+                                                   th:text="${#temporals.format(s, 'HH:mm')}">10:00</label>
+                                        </th:block>
+                                    </div>
+                                </fieldset>
+                                <button type="submit" class="btn btn-primary btn-lg">Randevuyu onayla ve oluştur</button>
+                            </form>
+
+                            <div th:if="${hasta == null}">
+                                <div class="form-label mb-2">Müsait saatler (önizleme)</div>
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span th:each="s : ${saatler}" class="h-pill h-pill-teal h-pill-nodot tabular-nums"
+                                          th:text="${#temporals.format(s, 'HH:mm')}">10:00</span>
+                                </div>
+                                <div class="h-alert h-alert-warning mb-0">
+                                    <div>Bu saatlerden birini vermek için yukarıdan önce bir hasta seçin veya yeni hasta kaydedin.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

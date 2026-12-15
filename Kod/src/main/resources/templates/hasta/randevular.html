@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Randevularım')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: hastaMenu('randevular')}"></nav>
+<main id="icerik" class="container h-main">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Randevularım</h1>
+            <p class="h-page-sub">Yaklaşan randevularınızı takip edin veya yeni randevu talebi oluşturun.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/hasta/randevu-al}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Randevu al
+        </a>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <!-- Yaklaşan Randevular -->
+    <section class="h-card h-card-elevated mb-4" aria-labelledby="yaklasanBaslik">
+        <div class="h-card-head">
+            <h2 id="yaklasanBaslik" class="h-card-title">
+                Yaklaşan Randevular
+                <span class="h-pill h-pill-teal h-pill-nodot tabular-nums" th:text="${#lists.size(yaklasan)}">0</span>
+            </h2>
+            <span class="small text-secondary"><span th:text="${iptalSiniriSaat}">24</span> saatten az kalan randevu iptal edilemez, saati değiştirilemez.</span>
+        </div>
+
+        <div th:if="${#lists.isEmpty(yaklasan)}" class="h-empty">
+            <div class="h-empty-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <p class="fw-semibold text-dark mb-1">Yaklaşan randevunuz bulunmuyor</p>
+            <p class="small mb-3">Branş ve doktor seçerek kolayca randevu talebi oluşturabilirsiniz.</p>
+            <a class="btn btn-outline-primary btn-sm" th:href="@{/hasta/randevu-al}">Randevu al</a>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(yaklasan)}" class="h-table-wrap">
+            <table class="h-table">
+                <thead>
+                <tr>
+                    <th scope="col">Tarih &amp; Saat</th>
+                    <th scope="col">Doktor</th>
+                    <th scope="col">Poliklinik</th>
+                    <th scope="col">Durum</th>
+                    <th scope="col" class="text-end"><span class="visually-hidden">İşlem</span></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${yaklasan}">
+                    <td class="tabular-nums">
+                        <div class="fw-semibold text-dark" th:text="${#temporals.format(r.baslangic, 'dd.MM.yyyy')}">19.12.2026</div>
+                        <div class="small text-secondary"
+                             th:text="${#temporals.format(r.baslangic, 'HH:mm') + ' – ' + #temporals.format(r.bitis, 'HH:mm')}">10:00 – 10:20</div>
+                    </td>
+                    <td>
+                        <div class="fw-semibold text-dark" th:text="${r.doktor.tamAd}">Uzm. Dr. Ad Soyad</div>
+                        <div class="small text-secondary" th:if="${r.hastaNotu != null and !#strings.isEmpty(r.hastaNotu) and #strings.length(r.hastaNotu) <= 60}"
+                             th:text="${'Not: ' + r.hastaNotu}"></div>
+                        <details class="small mt-1" th:if="${r.hastaNotu != null and #strings.length(r.hastaNotu) > 60}">
+                            <summary class="text-secondary fw-medium" th:text="${'Not: ' + #strings.substring(r.hastaNotu, 0, 60) + '…'}">Not</summary>
+                            <div class="h-note-text text-secondary mt-1" th:text="${r.hastaNotu}">Tam not</div>
+                        </details>
+                    </td>
+                    <td>
+                        <div class="fw-medium" th:text="${r.doktor.poliklinik.ad}">Dahiliye 1</div>
+                        <div class="small text-secondary" th:text="${r.doktor.poliklinik.brans.ad}">Dahiliye</div>
+                    </td>
+                    <td>
+                        <span th:replace="~{parcalar/sayfa :: durumRozeti(${r.durum.kod}, ${r.durum.etiket})}"></span>
+                    </td>
+                    <td class="text-end">
+                        <div th:if="${islemYapilabilirIds.contains(r.id)}" class="d-flex justify-content-end gap-2">
+                            <a class="btn btn-soft btn-sm" th:href="@{/hasta/randevular/{id}/saat(id=${@gizli.gizle('randevu', r.id)})}">Saati değiştir</a>
+                            <form th:action="@{/hasta/randevular/{id}/iptal(id=${@gizli.gizle('randevu', r.id)})}" method="post"
+                                  data-confirm="Bu randevuyu iptal etmek istediğinize emin misiniz?">
+                                <button type="submit" class="btn btn-soft-danger btn-sm">İptal et</button>
+                            </form>
+                        </div>
+                        <span th:unless="${islemYapilabilirIds.contains(r.id)}" class="small text-secondary"
+                              th:text="${r.durum.kod == 'GELDI'} ? 'Muayenede' : ${iptalSiniriSaat + ' saatten az kaldı'}">24 saatten az kaldı</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Geçmiş ve İptal Edilenler -->
+    <section class="h-card" aria-labelledby="gecmisBaslik">
+        <div class="h-card-head">
+            <h2 id="gecmisBaslik" class="h-card-title">
+                Geçmiş ve İptal Edilenler
+                <span class="h-pill h-pill-slate h-pill-nodot tabular-nums" th:text="${#lists.size(gecmis)}">0</span>
+            </h2>
+        </div>
+
+        <div th:if="${#lists.isEmpty(gecmis)}" class="h-empty py-4">
+            <p class="small mb-0">Henüz geçmiş veya iptal edilmiş randevu kaydınız yok.</p>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(gecmis)}" class="h-table-wrap">
+            <table class="h-table">
+                <thead>
+                <tr>
+                    <th scope="col">Tarih &amp; Saat</th>
+                    <th scope="col">Doktor</th>
+                    <th scope="col">Poliklinik</th>
+                    <th scope="col">Durum</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${gecmis}">
+                    <td class="tabular-nums text-nowrap">
+                        <span class="fw-medium text-dark" th:text="${#temporals.format(r.baslangic, 'dd.MM.yyyy HH:mm')}">01.12.2026 10:00</span>
+                    </td>
+                    <td>
+                        <div class="fw-medium text-dark" th:text="${r.doktor.tamAd}">Uzm. Dr. Ad Soyad</div>
+                        <details th:if="${r.hastaNotu != null and !#strings.isEmpty(r.hastaNotu)}" class="small mt-1">
+                            <summary class="text-secondary fw-medium">Şikâyet notum</summary>
+                            <div class="h-note-text text-secondary mt-1" th:text="${r.hastaNotu}">Not</div>
+                        </details>
+                        <details th:if="${muayeneNotlari.containsKey(r.id)}" class="small mt-1">
+                            <summary class="text-primary fw-medium">Muayene notu</summary>
+                            <div class="h-note-text text-secondary mt-1" th:text="${muayeneNotlari.get(r.id)}">Not</div>
+                        </details>
+                    </td>
+                    <td th:text="${r.doktor.poliklinik.ad}">Dahiliye 1</td>
+                    <td>
+                        <span th:replace="~{parcalar/sayfa :: durumRozeti(${r.durum.kod}, ${r.durum.etiket})}"></span>
+                        <div class="small text-secondary mt-1" th:if="${r.iptalNedeni != null and !#strings.isEmpty(r.iptalNedeni)}"
+                             th:text="${r.iptalNedeni}"></div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas(${doktor == null} ? 'Yeni doktor' : 'Doktor düzenle')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: adminMenu('doktorlar')}"></nav>
+<main id="icerik" class="container h-main h-main--760">
+    <a class="h-breadcrumb" th:href="@{/admin/doktorlar}">&larr; Doktor listesine dön</a>
+
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title" th:text="${doktor == null} ? 'Yeni Doktor Hesabı' : ${doktor.tamAd}">Doktor</h1>
+            <p class="h-page-sub"
+               th:text="${doktor == null} ? 'Hesap şifresiz açılır; geçici şifre e-posta adresine otomatik gönderilir.' : 'Doktorun kimlik, iletişim ve poliklinik bilgilerini güncelleyin.'"></p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <form th:if="${doktor != null and doktor.aktif and doktor.sifreGeciciMi}" method="post"
+                  th:action="@{/admin/doktorlar/{id}/gecici-sifre(id=${@gizli.gizle('doktor', doktor.id)})}"
+                  data-confirm="Eski geçici şifre geçersiz olacak ve e-postaya yenisi gönderilecek. Devam edilsin mi?">
+                <button type="submit" class="btn btn-soft btn-sm">Geçici şifreyi yenile</button>
+            </form>
+            <a th:if="${doktor != null}" class="btn btn-outline-primary btn-sm"
+               th:href="@{/admin/doktorlar/{id}/calisma-saatleri(id=${@gizli.gizle('doktor', doktor.id)})}">Çalışma saatleri &rarr;</a>
+        </div>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+    <div th:replace="~{parcalar/sayfa :: hatalar}"></div>
+
+    <section class="h-card h-card-elevated">
+        <div class="h-card-body p-4">
+            <form th:action="${doktor == null} ? @{/admin/doktorlar} : @{/admin/doktorlar/{id}(id=${@gizli.gizle('doktor', doktor.id)})}"
+                  th:object="${form}" method="post">
+                <div class="row g-3">
+                    <div class="col-sm-4">
+                        <label for="unvan" class="form-label">Unvan</label>
+                        <select id="unvan" th:field="*{unvan}" class="form-select" required>
+                            <option value="">Seçin...</option>
+                            <option th:each="u : ${unvanlar}" th:value="${u.name()}" th:text="${u.etiket}">Uzm. Dr.</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="ad" class="form-label">Ad</label>
+                        <input id="ad" th:field="*{ad}" class="form-control" maxlength="100" required>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="soyad" class="form-label">Soyad</label>
+                        <input id="soyad" th:field="*{soyad}" class="form-control" maxlength="100" required>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="sicilNo" class="form-label">Sicil no</label>
+                        <input id="sicilNo" th:field="*{sicilNo}" class="form-control tabular-nums" maxlength="50" required>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="poliklinikId" class="form-label">Poliklinik</label>
+                        <select id="poliklinikId" th:field="*{poliklinikId}" class="form-select" required>
+                            <option value="">Poliklinik seçin...</option>
+                            <option th:each="p : ${poliklinikler}" th:value="${@gizli.gizle('poliklinik', p.id)}"
+                                    th:text="${p.ad + ' (' + p.brans.ad + ')' + (!p.aktif ? ' [Pasif]' : '')}">Dahiliye 1</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="eposta" class="form-label">E-posta</label>
+                        <input type="email" id="eposta" th:field="*{eposta}" class="form-control" maxlength="150" required>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="telefon" class="form-label">Telefon <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                        <input type="tel" id="telefon" th:field="*{telefon}" class="form-control" maxlength="20">
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <a th:href="@{/admin/doktorlar}" class="btn btn-soft">Vazgeç</a>
+                    <button type="submit" class="btn btn-primary px-4"
+                            th:text="${doktor == null} ? 'Doktoru kaydet' : 'Değişiklikleri kaydet'">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

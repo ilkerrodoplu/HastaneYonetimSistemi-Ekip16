@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('İzinlerim')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: doktorMenu('izinler')}"></nav>
+<main id="icerik" class="container h-main">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">İzinlerim</h1>
+            <p class="h-page-sub">Yeni izin talebi oluşturun ve geçmiş taleplerinizin onay durumunu takip edin.</p>
+        </div>
+        <a th:href="@{/doktor}" class="btn btn-soft btn-sm">Günlük takvime dön</a>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <div class="row g-4">
+        <!-- Yeni İzin Talebi -->
+        <div class="col-lg-5">
+            <section class="h-card h-card-elevated">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">Yeni İzin Talebi</h2>
+                    <div class="h-seg" role="group" aria-label="İzin türü">
+                        <button type="button" class="h-seg-btn active" id="btnSaatlik">Saatlik</button>
+                        <button type="button" class="h-seg-btn" id="btnTamGun">Tam Gün</button>
+                    </div>
+                </div>
+                <div class="h-card-body">
+                    <form th:action="@{/doktor/izinler}" method="post" id="izinFormu">
+                        <!-- Tam gün yardımcı tarih seçici (JS ile baslangic/bitis alanlarını doldurur) -->
+                        <div id="tamGunAlani" class="d-none mb-3">
+                            <div class="row g-2">
+                                <div class="col-sm-6">
+                                    <label for="tgBas" class="form-label">Başlangıç günü</label>
+                                    <input type="date" id="tgBas" th:min="${bugun}" class="form-control tabular-nums">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="tgBit" class="form-label">Son izin günü</label>
+                                    <input type="date" id="tgBit" th:min="${bugun}" class="form-control tabular-nums">
+                                </div>
+                            </div>
+                            <div class="form-text mt-1">Tam gün izin o gün 00:00’dan seçilen son günün ertesi günü 00:00’a kadar kaydedilir.</div>
+                        </div>
+
+                        <div id="saatlikAlani">
+                            <div class="mb-3">
+                                <label for="baslangic" class="form-label">Başlangıç</label>
+                                <input type="datetime-local" id="baslangic" name="baslangic" th:min="${bugun + 'T00:00'}" class="form-control tabular-nums" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="bitis" class="form-label">Bitiş</label>
+                                <input type="datetime-local" id="bitis" name="bitis" th:min="${simdi}" class="form-control tabular-nums" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label for="aciklama" class="form-label mb-0">Açıklama <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                                <span id="izinSayac" class="small text-secondary tabular-nums">0 / 500</span>
+                            </div>
+                            <textarea id="aciklama" name="aciklama" class="form-control" rows="3" maxlength="500"
+                                      placeholder="Kongre, yıllık izin veya mazeret notu..."
+                                      data-char-count="izinSayac"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">İzin talebi gönder</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- İzin Talepleri Listesi -->
+        <div class="col-lg-7">
+            <section class="h-card h-card-elevated">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">
+                        Taleplerim
+                        <span class="h-pill h-pill-slate h-pill-nodot tabular-nums" th:text="${#lists.size(izinler)}">0</span>
+                    </h2>
+                </div>
+
+                <div th:if="${#lists.isEmpty(izinler)}" class="h-empty">
+                    <div class="h-empty-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <p class="fw-semibold text-dark mb-1">Henüz izin talebiniz bulunmuyor</p>
+                    <p class="small mb-0">Sol taraftaki formdan yönetime yeni izin talebi iletebilirsiniz.</p>
+                </div>
+
+                <div th:unless="${#lists.isEmpty(izinler)}" class="h-table-wrap">
+                    <table class="h-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">İzin Aralığı</th>
+                            <th scope="col">Açıklama</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col">Talep / Karar</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="i : ${izinler}">
+                            <td class="tabular-nums text-nowrap">
+                                <div class="fw-semibold text-dark" th:text="${#temporals.format(i.baslangic, 'dd.MM.yyyy HH:mm')}">15.12.2026 00:00</div>
+                                <div class="small text-secondary" th:text="${'→ ' + #temporals.format(i.bitis, 'dd.MM.yyyy HH:mm')}">→ 16.12.2026 00:00</div>
+                            </td>
+                            <td>
+                                <span th:text="${i.aciklama != null and !#strings.isEmpty(i.aciklama) ? i.aciklama : '-'}">-</span>
+                            </td>
+                            <td>
+                                <span th:replace="~{parcalar/sayfa :: izinDurumuRozeti(${i.durum})}"></span>
+                            </td>
+                            <td class="small text-secondary tabular-nums text-nowrap">
+                                <div th:text="${#temporals.format(i.talepTarihi, 'dd.MM.yyyy HH:mm')}">13.12.2026 10:00</div>
+                                <div th:if="${i.kararTarihi != null}" th:text="${'Karar: ' + #temporals.format(i.kararTarihi, 'dd.MM.yyyy')}"></div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+<script th:src="@{/js/izinler.js}" defer></script>
+</body>
+</html>

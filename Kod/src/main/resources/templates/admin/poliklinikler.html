@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Poliklinikler')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: adminMenu('poliklinikler')}"></nav>
+<main id="icerik" class="container h-main">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Poliklinikler</h1>
+            <p class="h-page-sub">Branşlara bağlı poliklinikleri ve bina/kat konum bilgilerini yönetin.</p>
+        </div>
+        <a th:href="@{/admin/doktorlar}" class="btn btn-soft btn-sm">Doktorlara geç &rarr;</a>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <div class="row g-4">
+        <!-- Yeni Poliklinik -->
+        <div class="col-lg-4">
+            <section class="h-card h-card-elevated">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">Yeni Poliklinik Ekle</h2>
+                </div>
+                <div class="h-card-body">
+                    <form th:action="@{/admin/poliklinikler}" method="post">
+                        <div class="mb-3">
+                            <label for="bransId" class="form-label">Branş</label>
+                            <select id="bransId" name="bransId" class="form-select" required>
+                                <option value="">Branş seçin...</option>
+                                <option th:each="b : ${branslar}" th:value="${@gizli.gizle('brans', b.id)}"
+                                        th:text="${b.ad + (!b.aktif ? ' (Pasif)' : '')}">Dahiliye</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="ad" class="form-label">Poliklinik adı</label>
+                            <input id="ad" name="ad" class="form-control" maxlength="100" placeholder="Örn. Dahiliye 1" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="konum" class="form-label">Konum <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                            <input id="konum" name="konum" class="form-control" maxlength="150" placeholder="Örn. A Blok, 2. Kat">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Poliklinik ekle</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- Liste -->
+        <div class="col-lg-8">
+            <section class="h-card h-card-elevated">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">
+                        Kayıtlı Poliklinikler
+                        <span class="h-pill h-pill-slate h-pill-nodot tabular-nums" th:text="${#lists.size(poliklinikler)}">0</span>
+                    </h2>
+                </div>
+
+                <div th:if="${#lists.isEmpty(poliklinikler)}" class="h-empty">
+                    <p class="fw-semibold text-dark mb-1">Henüz poliklinik eklenmemiş</p>
+                    <p class="small mb-0">Sol taraftaki formdan ilk polikliniği tanımlayabilirsiniz.</p>
+                </div>
+
+                <div th:unless="${#lists.isEmpty(poliklinikler)}" class="h-table-wrap">
+                    <table class="h-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">Poliklinik</th>
+                            <th scope="col">Branş</th>
+                            <th scope="col">Konum</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col" class="text-end">İşlemler</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="p : ${poliklinikler}">
+                            <td class="fw-semibold text-dark" th:text="${p.ad}">Dahiliye 1</td>
+                            <td th:text="${p.brans.ad}">Dahiliye</td>
+                            <td class="small text-secondary"
+                                th:text="${p.konum != null and !#strings.isEmpty(p.konum) ? p.konum : '-'}">-</td>
+                            <td><span th:replace="~{parcalar/sayfa :: aktifRozeti(${p.aktif})}"></span></td>
+                            <td class="text-end text-nowrap">
+                                <div class="d-inline-flex gap-2">
+                                    <button type="button" class="btn btn-soft btn-sm"
+                                            data-bs-toggle="modal" data-bs-target="#polDuzenleModal"
+                                            th:with="gizliBransId=${@gizli.gizle('brans', p.brans.id)}"
+                                            th:attr="data-modal-action=@{/admin/poliklinikler/{id}(id=${@gizli.gizle('poliklinik', p.id)})},
+                                                     data-bransid=${gizliBransId},
+                                                     data-ad=${p.ad},
+                                                     data-konum=${p.konum != null ? p.konum : ''}">
+                                        Düzenle
+                                    </button>
+                                    <form th:action="@{/admin/poliklinikler/{id}/aktif(id=${@gizli.gizle('poliklinik', p.id)})}" method="post"
+                                          th:attr="data-confirm=${p.aktif} ? 'Bu poliklinik pasife alınsın mı? Bağlı doktorlara yeni randevu verilemez.' : null">
+                                        <input type="hidden" name="aktif" th:value="${!p.aktif}">
+                                        <button type="submit" class="btn btn-sm"
+                                                th:classappend="${p.aktif} ? 'btn-soft-danger' : 'btn-soft-success'"
+                                                th:text="${p.aktif} ? 'Pasife al' : 'Aktifleştir'">Pasife al</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<!-- Poliklinik Düzenleme Modalı -->
+<div class="modal fade" id="polDuzenleModal" tabindex="-1" aria-labelledby="polModalBaslik" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form th:action="@{/admin/poliklinikler}" method="post">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-bold" id="polModalBaslik">Poliklinik Düzenle</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="editPolBrans" class="form-label">Branş</label>
+                        <select id="editPolBrans" name="bransId" data-fill="bransid" class="form-select" required>
+                            <option th:each="b : ${branslar}" th:value="${@gizli.gizle('brans', b.id)}"
+                                    th:text="${b.ad + (!b.aktif ? ' (Pasif)' : '')}">Dahiliye</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editPolAd" class="form-label">Poliklinik adı</label>
+                        <input id="editPolAd" name="ad" data-fill="ad" class="form-control" maxlength="100" required>
+                    </div>
+                    <div class="mb-2">
+                        <label for="editPolKonum" class="form-label">Konum</label>
+                        <input id="editPolKonum" name="konum" data-fill="konum" class="form-control" maxlength="150">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Vazgeç</button>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

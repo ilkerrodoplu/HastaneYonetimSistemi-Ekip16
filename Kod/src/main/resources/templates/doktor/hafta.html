@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Haftalık takvim')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: doktorMenu('takvim')}"></nav>
+<main id="icerik" class="container h-main">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Haftalık Takvim</h1>
+            <p class="h-page-sub tabular-nums" th:with="gunListesi=${hafta.keySet().toArray()}">
+                <strong class="text-dark" th:text="${#temporals.format(gunListesi[0], 'dd.MM.yyyy') + ' – ' + #temporals.format(gunListesi[6], 'dd.MM.yyyy')}">14.12.2026 – 20.12.2026</strong>
+            </p>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="btn-group" role="group" aria-label="Hafta değiştir">
+                <a class="btn btn-soft btn-sm" th:href="@{/doktor/hafta(tarih=${tarih.minusWeeks(1)})}">&larr; Önceki</a>
+                <a class="btn btn-soft btn-sm" th:href="@{/doktor/hafta}">Bu hafta</a>
+                <a class="btn btn-soft btn-sm" th:href="@{/doktor/hafta(tarih=${tarih.plusWeeks(1)})}">Sonraki &rarr;</a>
+            </div>
+            <a class="btn btn-outline-primary btn-sm" th:href="@{/doktor(tarih=${tarih})}">Günlük takvim</a>
+        </div>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <div class="h-week">
+        <section th:each="g, i : ${hafta}" class="h-card h-week-day" th:classappend="${g.key == bugun} ? 'today'">
+            <a class="h-week-head" th:href="@{/doktor(tarih=${g.key})}">
+                <span th:replace="~{parcalar/sayfa :: gunAdi(${gunler[i.index]})}">Pazartesi</span>
+                <span class="small text-secondary tabular-nums" th:text="${#temporals.format(g.key, 'dd.MM')}">14.12</span>
+            </a>
+            <p th:if="${#lists.isEmpty(g.value)}" class="small text-secondary text-center my-3">Randevu yok</p>
+            <a th:each="r : ${g.value}" class="h-week-item" th:href="@{/doktor/randevular/{id}(id=${@gizli.gizle('randevu', r.id)})}"
+               th:classappend="${r.durum.kod == 'IPTAL_EDILDI' or r.durum.kod == 'REDDEDILDI'} ? 'off'">
+                <span class="fw-bold tabular-nums" th:text="${#temporals.format(r.baslangic, 'HH:mm') + ' – ' + #temporals.format(r.bitis, 'HH:mm')}">10:00 – 10:20</span>
+                <span class="h-week-name" th:text="${r.hasta.ad + ' ' + r.hasta.soyad}">Ad Soyad</span>
+                <span th:replace="~{parcalar/sayfa :: durumRozeti(${r.durum.kod}, ${r.durum.etiket})}"></span>
+            </a>
+        </section>
+    </div>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

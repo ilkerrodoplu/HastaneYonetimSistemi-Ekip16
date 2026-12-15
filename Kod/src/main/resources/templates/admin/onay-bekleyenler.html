@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Onay bekleyen randevular')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: adminMenu('onay-bekleyenler')}"></nav>
+<main id="icerik" class="container h-main">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Onay Bekleyen Randevular</h1>
+            <p class="h-page-sub">Online oluşturulan ve hastane onayı bekleyen randevular en yakın tarihten başlayarak sıralanır.</p>
+        </div>
+        <a th:href="@{/admin/randevular}" class="btn btn-soft btn-sm">Tüm randevular</a>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <section class="h-card h-card-elevated">
+        <div class="h-card-head">
+            <h2 class="h-card-title">
+                Bekleyen Talepler
+                <span class="h-pill h-pill-amber h-pill-nodot tabular-nums" th:text="${#lists.size(randevular)}">0</span>
+            </h2>
+        </div>
+
+        <div th:if="${#lists.isEmpty(randevular)}" class="h-empty">
+            <div class="h-empty-icon h-empty-icon--ok">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <p class="fw-semibold text-dark mb-1">Onay bekleyen randevu yok</p>
+            <p class="small mb-0">Tüm online randevu talepleri işlenmiş durumda.</p>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(randevular)}" class="h-table-wrap">
+            <table class="h-table">
+                <thead>
+                <tr>
+                    <th scope="col">Tarih &amp; Saat</th>
+                    <th scope="col">Hasta</th>
+                    <th scope="col">TC / Telefon</th>
+                    <th scope="col">Doktor &amp; Poliklinik</th>
+                    <th scope="col" class="text-end">Karar</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${randevular}">
+                    <td class="tabular-nums text-nowrap">
+                        <div class="fw-bold text-dark" th:text="${#temporals.format(r.baslangic, 'dd.MM.yyyy')}">19.12.2026</div>
+                        <div class="small text-secondary"
+                             th:text="${#temporals.format(r.baslangic, 'HH:mm') + ' – ' + #temporals.format(r.bitis, 'HH:mm')}">10:00 – 10:20</div>
+                    </td>
+                    <td>
+                        <div class="fw-semibold text-dark" th:text="${r.hastaAdi}">Hasta Adı</div>
+                        <div class="small text-secondary tabular-nums" th:text="${r.hastaNo}">H00000000</div>
+                    </td>
+                    <td class="small tabular-nums">
+                        <div class="text-dark" th:text="${r.tcMaskeli}">123******01</div>
+                        <div class="text-secondary" th:text="${r.hastaTelefon != null and !#strings.isEmpty(r.hastaTelefon) ? r.hastaTelefon : '-'}">-</div>
+                    </td>
+                    <td>
+                        <div class="fw-medium text-dark" th:text="${r.doktorAdi}">Uzm. Dr. Ad Soyad</div>
+                        <div class="small text-secondary" th:text="${r.poliklinik}">Dahiliye 1</div>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <div class="d-inline-flex gap-2">
+                            <form th:action="@{/admin/randevular/{id}/onayla(id=${@gizli.gizle('randevu', r.id)})}" method="post">
+                                <button type="submit" class="btn btn-soft-success btn-sm">Onayla</button>
+                            </form>
+                            <form th:action="@{/admin/randevular/{id}/reddet(id=${@gizli.gizle('randevu', r.id)})}" method="post"
+                                  data-confirm="Bu randevu talebi reddedilsin mi? Hastaya bildirim gönderilecektir.">
+                                <button type="submit" class="btn btn-soft-danger btn-sm">Reddet</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

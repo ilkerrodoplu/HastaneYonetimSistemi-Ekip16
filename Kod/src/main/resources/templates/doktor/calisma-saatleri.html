@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Branş ve çalışma saatlerim')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: doktorMenu('calisma-saatleri')}"></nav>
+<main id="icerik" class="container h-main h-main--960">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Branş ve Çalışma Saatlerim</h1>
+            <p class="h-page-sub">Branşınız, polikliniğiniz, haftalık programınız ve tek güne özel çalışma aralıklarınız.</p>
+        </div>
+        <a th:href="@{/doktor}" class="btn btn-soft btn-sm">Günlük takvime dön</a>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <section class="h-card h-card-elevated mb-4">
+        <div class="h-card-body">
+            <dl class="row gy-3 mb-0">
+                <div class="col-sm-6 col-lg-3">
+                    <dt class="small text-secondary fw-medium">Branş</dt>
+                    <dd class="mb-0 fw-semibold text-dark" th:text="${doktor.poliklinik.brans.ad}">Dahiliye</dd>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <dt class="small text-secondary fw-medium">Randevu süresi</dt>
+                    <dd class="mb-0 fw-semibold text-dark tabular-nums" th:text="${doktor.poliklinik.brans.randevuSuresiDk + ' dakika'}">20 dakika</dd>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <dt class="small text-secondary fw-medium">Poliklinik</dt>
+                    <dd class="mb-0 fw-semibold text-dark" th:text="${doktor.poliklinik.ad}">Dahiliye 1</dd>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <dt class="small text-secondary fw-medium">Konum</dt>
+                    <dd class="mb-0 fw-semibold text-dark" th:text="${#strings.isEmpty(doktor.poliklinik.konum) ? '-' : doktor.poliklinik.konum}">A Blok</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <div class="h-alert h-alert-info mb-4">
+        <svg class="h-alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div>Bu bilgiler salt okunurdur ve hastane yönetimi tarafından düzenlenir. Tek güne özel tanımlanan tarih satırları o günün haftalık programının yerine geçer.</div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(calismaSaatleri)}" class="h-card h-card-elevated">
+        <div class="h-empty">
+            <div class="h-empty-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            </div>
+            <p class="fw-semibold text-dark mb-1">Henüz tanımlı çalışma saatiniz yok</p>
+            <p class="small mb-0">Çalışma programınızın eklenmesi için hastane yönetimine başvurabilirsiniz.</p>
+        </div>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(calismaSaatleri)}" class="row g-4">
+        <div class="col-lg-7">
+            <section class="h-card h-card-elevated h-100">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">Haftalık Program</h2>
+                </div>
+                <div class="h-table-wrap">
+                    <table class="h-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">Gün</th>
+                            <th scope="col">Çalışma Aralığı</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="c : ${calismaSaatleri}" th:if="${c.gun != null}">
+                            <td class="fw-semibold text-dark">
+                                <span th:replace="~{parcalar/sayfa :: gunAdi(${c.gun})}">Pazartesi</span>
+                            </td>
+                            <td class="tabular-nums">
+                                <span class="h-pill h-pill-teal h-pill-nodot"
+                                      th:text="${#temporals.format(c.baslangicSaati, 'HH:mm') + ' – ' + #temporals.format(c.bitisSaati, 'HH:mm')}">09:00 – 12:00</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 small text-secondary border-top"
+                     th:if="${#lists.isEmpty(calismaSaatleri.?[gun != null])}">
+                    Haftalık düzenli çalışma saati tanımlanmamış.
+                </div>
+            </section>
+        </div>
+
+        <div class="col-lg-5">
+            <section class="h-card h-card-elevated h-100">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">Tek Güne Özel Saatler</h2>
+                </div>
+                <div class="h-table-wrap">
+                    <table class="h-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">Tarih</th>
+                            <th scope="col">Aralık</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="c : ${calismaSaatleri}" th:if="${c.tarih != null}">
+                            <td class="fw-semibold text-dark tabular-nums"
+                                th:text="${#temporals.format(c.tarih, 'dd.MM.yyyy')}">20.12.2026</td>
+                            <td class="tabular-nums">
+                                <span class="h-pill h-pill-gold h-pill-nodot"
+                                      th:text="${#temporals.format(c.baslangicSaati, 'HH:mm') + ' – ' + #temporals.format(c.bitisSaati, 'HH:mm')}">10:00 – 14:00</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 small text-secondary border-top"
+                     th:if="${#lists.isEmpty(calismaSaatleri.?[tarih != null])}">
+                    Tek güne özel tanımlanmış bir çalışma aralığı bulunmuyor.
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

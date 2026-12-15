@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Beklenmedik hata')}"></head>
+<body class="h-auth-body">
+<main class="h-auth-shell compact text-center">
+    <section class="h-auth-panel py-5">
+        <div class="h-kpi-icon h-kpi-icon--lg amber mx-auto mb-3">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="h-overline small text-secondary mb-1">Hata 500</div>
+        <h1 class="h3 fw-bold mb-2">Beklenmedik bir hata oluştu</h1>
+        <p class="text-secondary mb-4">İşleminiz tamamlanamadı. Lütfen biraz sonra tekrar deneyin.</p>
+        <a th:href="@{/}" class="btn btn-primary">Ana sayfaya dön</a>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: betikler}"></th:block>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas(${personel == null} ? 'Yeni personel' : 'Personel düzenle')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: adminMenu('personeller')}"></nav>
+<main id="icerik" class="container h-main h-main--720">
+    <a class="h-breadcrumb" th:href="@{/admin/personeller}">&larr; Personel listesine dön</a>
+
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title" th:text="${personel == null} ? 'Yeni Personel Hesabı' : ${personel.ad + ' ' + personel.soyad}">Personel</h1>
+            <p class="h-page-sub"
+               th:text="${personel == null} ? 'Hesap şifresiz açılır; geçici şifre e-posta adresine otomatik gönderilir.' : 'Personel hesap bilgilerini güncelleyin.'"></p>
+        </div>
+        <form th:if="${personel != null and personel.aktif and personel.sifreGeciciMi}" method="post"
+              th:action="@{/admin/personeller/{id}/gecici-sifre(id=${@gizli.gizle('personel', personel.id)})}"
+              data-confirm="Eski geçici şifre geçersiz olacak ve e-postaya yenisi gönderilecek. Devam edilsin mi?">
+            <button type="submit" class="btn btn-soft btn-sm">Geçici şifreyi yenile</button>
+        </form>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+    <div th:replace="~{parcalar/sayfa :: hatalar}"></div>
+
+    <section class="h-card h-card-elevated">
+        <div class="h-card-body p-4">
+            <form th:action="${personel == null} ? @{/admin/personeller} : @{/admin/personeller/{id}(id=${@gizli.gizle('personel', personel.id)})}"
+                  th:object="${form}" method="post">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label for="ad" class="form-label">Ad</label>
+                        <input id="ad" th:field="*{ad}" class="form-control" maxlength="100" required>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="soyad" class="form-label">Soyad</label>
+                        <input id="soyad" th:field="*{soyad}" class="form-control" maxlength="100" required>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="sicilNo" class="form-label">Sicil no</label>
+                        <input id="sicilNo" th:field="*{sicilNo}" class="form-control tabular-nums" maxlength="50" required>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="telefon" class="form-label">Telefon <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                        <input type="tel" id="telefon" th:field="*{telefon}" class="form-control" maxlength="20">
+                    </div>
+                    <div class="col-12">
+                        <label for="eposta" class="form-label">E-posta</label>
+                        <input type="email" id="eposta" th:field="*{eposta}" class="form-control" maxlength="150" required>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <a th:href="@{/admin/personeller}" class="btn btn-soft">Vazgeç</a>
+                    <button type="submit" class="btn btn-primary px-4"
+                            th:text="${personel == null} ? 'Personeli kaydet' : 'Değişiklikleri kaydet'">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

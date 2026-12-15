@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Ana sayfa')}"></head>
+<body>
+<nav class="navbar h-nav">
+    <div class="container">
+        <a class="h-brand" th:href="@{/}">
+            <span th:replace="~{parcalar/sayfa :: markaIkon}"></span>
+            <span>Hastane Randevu</span>
+        </a>
+        <form th:action="@{/cikis}" method="post">
+            <button type="submit" class="btn btn-soft btn-sm">Çıkış</button>
+        </form>
+    </div>
+</nav>
+<main id="icerik" class="container h-main h-main--narrow">
+    <div class="h-card h-card-elevated">
+        <div class="h-card-body p-4 text-center">
+            <div class="h-empty-icon mx-auto mb-3">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h1 class="h4 fw-bold mb-2">Oturum Açıldı</h1>
+            <p class="mb-2">
+                Giriş yapan: <strong th:text="${eposta}">eposta</strong>
+                <span class="h-pill h-pill-slate h-pill-nodot ms-1" th:text="${#strings.listJoin(roller, ', ')}">rol</span>
+            </p>
+            <p class="text-secondary small mb-0">
+                Bu hesabın rolüne ait bir ekran tanımlı değil. Hastane yönetimiyle iletişime geçin.
+            </p>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

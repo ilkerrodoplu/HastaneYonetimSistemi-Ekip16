@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Yeni hasta kaydı')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: personelMenu('hasta-yeni')}"></nav>
+<main id="icerik" class="container h-main h-main--760">
+    <a class="h-breadcrumb" th:href="@{/personel/hastalar}">&larr; Hasta aramaya dön</a>
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Yeni Hasta Kaydı</h1>
+            <p class="h-page-sub">Bankodan hızlı hasta kaydı oluşturun; kayıt sonrası doğrudan randevu ekranına geçilir.</p>
+        </div>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+    <div th:replace="~{parcalar/sayfa :: hatalar}"></div>
+
+    <div class="h-alert h-alert-info mb-4">
+        <svg class="h-alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div>Şifre alanı gerekmez. Hesap şifresiz açılır ve tek kullanımlık geçici şifre hastanın e-posta adresine sistem tarafından gönderilir.</div>
+    </div>
+
+    <section class="h-card h-card-elevated">
+        <div class="h-card-body p-4">
+            <form th:action="@{/personel/hastalar}" th:object="${form}" method="post">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label for="ad" class="form-label">Ad</label>
+                        <input id="ad" th:field="*{ad}" class="form-control" maxlength="100" required autofocus>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="soyad" class="form-label">Soyad</label>
+                        <input id="soyad" th:field="*{soyad}" class="form-control" maxlength="100" required>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="eposta" class="form-label">E-posta</label>
+                        <input type="email" id="eposta" th:field="*{eposta}" class="form-control" maxlength="150" required>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="tcKimlikNo" class="form-label">TC kimlik no</label>
+                        <input id="tcKimlikNo" th:field="*{tcKimlikNo}" class="form-control tabular-nums"
+                               inputmode="numeric" pattern="[1-9][0-9]{10}" maxlength="11" placeholder="11 haneli" required>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="telefon" class="form-label">Telefon <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                        <input type="tel" id="telefon" th:field="*{telefon}" class="form-control" maxlength="20" placeholder="05XX XXX XX XX">
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="dogumTarihi" class="form-label">Doğum tarihi <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                        <input type="date" id="dogumTarihi" th:field="*{dogumTarihi}" class="form-control tabular-nums">
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="cinsiyet" class="form-label">Cinsiyet <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                        <select id="cinsiyet" th:field="*{cinsiyet}" class="form-select">
+                            <option value="">Belirtilmedi</option>
+                            <option value="KADIN">Kadın</option>
+                            <option value="ERKEK">Erkek</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label for="adres" class="form-label">Adres <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                        <textarea id="adres" th:field="*{adres}" class="form-control" rows="3" maxlength="500"></textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <a th:href="@{/personel/hastalar}" class="btn btn-soft">Vazgeç</a>
+                    <button type="submit" class="btn btn-primary px-4">Hastayı kaydet ve randevu ver</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Doktor yoğunluğu')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: adminMenu('yogunluk')}"></nav>
+<main id="icerik" class="container h-main h-main--wide">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Doktor Yoğunluğu</h1>
+            <p class="h-page-sub tabular-nums">
+                <strong class="text-dark" th:text="${#temporals.format(bas, 'dd.MM.yyyy')}">13.12.2026</strong> –
+                <strong class="text-dark" th:text="${#temporals.format(bit, 'dd.MM.yyyy')}">19.12.2026</strong>
+                arasındaki aktif randevu sayıları (iptal ve reddedilenler hariç).
+            </p>
+        </div>
+        <a th:href="@{/admin/randevular}" class="btn btn-soft btn-sm">Randevular</a>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <section class="h-card h-card-elevated mb-4">
+        <div class="h-card-body">
+            <form th:action="@{/admin/yogunluk}" method="get" class="row g-3 align-items-end">
+                <div class="col-sm-4">
+                    <label for="bas" class="form-label">Başlangıç tarihi</label>
+                    <input type="date" id="bas" name="bas" th:value="${bas}" class="form-control tabular-nums" required>
+                </div>
+                <div class="col-sm-4">
+                    <label for="bit" class="form-label">Bitiş tarihi</label>
+                    <input type="date" id="bit" name="bit" th:value="${bit}" class="form-control tabular-nums" required>
+                </div>
+                <div class="col-sm-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1">Raporu güncelle</button>
+                    <a th:href="@{/admin/yogunluk}" class="btn btn-soft">7 gün</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="h-card h-card-elevated"
+             th:with="maxSayi=${!#lists.isEmpty(doktorlar) and doktorlar[0].randevuSayisi > 0 ? doktorlar[0].randevuSayisi : 1}">
+        <div class="h-card-head">
+            <h2 class="h-card-title">
+                Yoğunluk Sıralaması
+                <span class="h-pill h-pill-teal h-pill-nodot tabular-nums" th:text="${#lists.size(doktorlar) + ' doktor'}">0 doktor</span>
+            </h2>
+        </div>
+
+        <div th:if="${#lists.isEmpty(doktorlar)}" class="h-empty">
+            <div class="h-empty-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <p class="fw-semibold text-dark mb-1">Bu aralıkta randevu kaydı yok</p>
+            <p class="small mb-0">Farklı bir tarih aralığı seçerek tekrar görüntüleyebilirsiniz.</p>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(doktorlar)}" class="h-table-wrap">
+            <table class="h-table">
+                <thead>
+                <tr>
+                    <th scope="col" class="h-col-no">#</th>
+                    <th scope="col">Doktor</th>
+                    <th scope="col">Poliklinik</th>
+                    <th scope="col" class="h-col-bar">Dağılım</th>
+                    <th scope="col" class="text-end">Randevu</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="d, s : ${doktorlar}">
+                    <td class="tabular-nums text-secondary fw-bold" th:text="${s.count}">1</td>
+                    <td class="fw-semibold text-dark" th:text="${d.doktorAdi}">Uzm. Dr. Ad Soyad</td>
+                    <td class="text-secondary" th:text="${d.poliklinik}">Dahiliye 1</td>
+                    <td>
+                        <progress class="h-progress" aria-label="Randevu sayısının en yoğun doktora oranı" th:value="${d.randevuSayisi}" th:max="${maxSayi}"></progress>
+                    </td>
+                    <td class="text-end tabular-nums">
+                        <span class="h-pill h-pill-teal h-pill-nodot" th:text="${d.randevuSayisi}">0</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

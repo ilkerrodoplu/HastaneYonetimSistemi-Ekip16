@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Hastalar')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: adminMenu('hastalar')}"></nav>
+<main id="icerik" class="container h-main h-main--1040">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Hastalar</h1>
+            <p class="h-page-sub">Hasta kaydı arayın, kimlik bilgilerini düzeltin veya yeni hasta kaydı açın.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/admin/hastalar/yeni}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Yeni hasta
+        </a>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <section class="h-card h-card-elevated mb-4">
+        <div class="h-card-body">
+            <form th:action="@{/admin/hastalar/ara}" method="post" class="d-flex flex-wrap gap-2">
+                <label for="ara" class="visually-hidden">Hasta ara</label>
+                <input type="search" id="ara" name="ara" th:value="${ara}" class="form-control flex-grow-1 w-auto"
+                       placeholder="Ad soyad parçası, 11 haneli TC kimlik no veya hasta no..." autofocus>
+                <button type="submit" class="btn btn-primary px-4">Ara</button>
+                <a th:if="${ara != null and !#strings.isEmpty(ara)}" th:href="@{/admin/hastalar}" class="btn btn-soft">Temizle</a>
+            </form>
+        </div>
+    </section>
+
+    <section class="h-card h-card-elevated">
+        <div th:if="${ara == null or #strings.isEmpty(#strings.trim(ara))}" class="h-empty">
+            <div class="h-empty-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <p class="fw-semibold text-dark mb-1">Aramak istediğiniz hastanın bilgisini girin</p>
+            <p class="small mb-0">Ad-soyad, TC kimlik numarası veya hasta numarası ile arama yapabilirsiniz.</p>
+        </div>
+
+        <div th:if="${ara != null and !#strings.isEmpty(#strings.trim(ara)) and #lists.isEmpty(hastalar)}" class="h-empty">
+            <p class="fw-semibold text-dark mb-1">Aramaya uyan hasta bulunamadı</p>
+            <p class="small mb-3">Farklı bir terim deneyebilir veya yeni hasta kaydı açabilirsiniz.</p>
+            <a th:href="@{/admin/hastalar/yeni}" class="btn btn-outline-primary btn-sm">Yeni hasta kaydı</a>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(hastalar)}">
+            <div class="h-card-head">
+                <h2 class="h-card-title">
+                    Arama Sonuçları
+                    <span class="h-pill h-pill-teal h-pill-nodot tabular-nums" th:text="${#lists.size(hastalar)}">0</span>
+                </h2>
+                <span class="small text-secondary" th:if="${#lists.size(hastalar) >= 50}">İlk 50 sonuç gösteriliyor; aramayı daraltın.</span>
+            </div>
+            <div class="h-table-wrap">
+                <table class="h-table">
+                    <thead>
+                    <tr>
+                        <th scope="col">Hasta</th>
+                        <th scope="col">Hasta No</th>
+                        <th scope="col">TC Kimlik No</th>
+                        <th scope="col">İletişim</th>
+                        <th scope="col">Durum</th>
+                        <th scope="col" class="text-end">İşlem</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="h : ${hastalar}">
+                        <td class="fw-semibold text-dark" th:text="${h.ad + ' ' + h.soyad}">Ad Soyad</td>
+                        <td class="tabular-nums small text-secondary" th:text="${h.hastaNo}">H00000000</td>
+                        <td class="tabular-nums" th:text="${h.tcMaskeli}">123******01</td>
+                        <td class="small">
+                            <div class="text-dark" th:text="${h.eposta}">hasta@ornek.test</div>
+                            <div class="text-secondary tabular-nums"
+                                 th:text="${h.telefon != null and !#strings.isEmpty(h.telefon) ? h.telefon : '-'}">-</div>
+                        </td>
+                        <td><span th:replace="~{parcalar/sayfa :: aktifRozeti(${h.aktif})}"></span></td>
+                        <td class="text-end">
+                            <a class="btn btn-outline-primary btn-sm" th:href="@{/admin/hastalar/{id}(id=${@gizli.gizle('hasta', h.id)})}">
+                                Hasta kartı &rarr;
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Hasta kaydı')}"></head>
+<body class="h-auth-body">
+<main class="h-auth-shell h-auth-shell--wide">
+    <section class="h-auth-panel">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 pb-3 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+                <span th:replace="~{parcalar/sayfa :: markaIkon}"></span>
+                <div>
+                    <h1 class="h4 fw-bold mb-0">Hasta kaydı</h1>
+                    <p class="text-secondary small mb-0">Online randevu almak için hesabınızı oluşturun.</p>
+                </div>
+            </div>
+            <a th:href="@{/giris}" class="btn btn-soft btn-sm">Girişe dön</a>
+        </div>
+
+        <div th:replace="~{parcalar/sayfa :: hatalar}"></div>
+
+        <form th:action="@{/kayit}" th:object="${form}" method="post">
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label for="ad" class="form-label">Ad</label>
+                    <input id="ad" th:field="*{ad}" class="form-control" maxlength="100" autocomplete="given-name" required>
+                </div>
+                <div class="col-sm-6">
+                    <label for="soyad" class="form-label">Soyad</label>
+                    <input id="soyad" th:field="*{soyad}" class="form-control" maxlength="100" autocomplete="family-name" required>
+                </div>
+                <div class="col-sm-6">
+                    <label for="eposta" class="form-label">E-posta</label>
+                    <input type="email" id="eposta" th:field="*{eposta}" class="form-control" maxlength="150" autocomplete="email" required>
+                </div>
+                <div class="col-sm-6">
+                    <label for="tcKimlikNo" class="form-label">TC kimlik no</label>
+                    <input id="tcKimlikNo" th:field="*{tcKimlikNo}" class="form-control tabular-nums" inputmode="numeric"
+                           pattern="[1-9][0-9]{10}" maxlength="11" placeholder="11 haneli" required>
+                </div>
+                <div class="col-sm-4">
+                    <label for="telefon" class="form-label">Telefon <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                    <input type="tel" id="telefon" th:field="*{telefon}" class="form-control" maxlength="20" autocomplete="tel" placeholder="05XX XXX XX XX">
+                </div>
+                <div class="col-sm-4">
+                    <label for="dogumTarihi" class="form-label">Doğum tarihi <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                    <input type="date" id="dogumTarihi" th:field="*{dogumTarihi}" class="form-control" autocomplete="bday">
+                </div>
+                <div class="col-sm-4">
+                    <label for="cinsiyet" class="form-label">Cinsiyet <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                    <select id="cinsiyet" th:field="*{cinsiyet}" class="form-select">
+                        <option value="">Belirtmek istemiyorum</option>
+                        <option value="KADIN">Kadın</option>
+                        <option value="ERKEK">Erkek</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label for="adres" class="form-label">Adres <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                    <textarea id="adres" th:field="*{adres}" class="form-control" rows="2" maxlength="500" autocomplete="street-address"></textarea>
+                </div>
+
+                <div class="col-12"><hr class="my-1"></div>
+
+                <div class="col-sm-6">
+                    <label for="sifre" class="form-label">Şifre</label>
+                    <div class="h-pw-wrap">
+                        <input type="password" id="sifre" th:field="*{sifre}" class="form-control" autocomplete="new-password"
+                               aria-describedby="kurallar" data-pw-check="pwRulesKayit" required>
+                        <button type="button" class="h-pw-toggle" data-pw-toggle="sifre" aria-label="Şifreyi göster">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <label for="sifreTekrar" class="form-label">Şifre (tekrar)</label>
+                    <div class="h-pw-wrap">
+                        <input type="password" id="sifreTekrar" th:field="*{sifreTekrar}" class="form-control" autocomplete="new-password" required>
+                        <button type="button" class="h-pw-toggle" data-pw-toggle="sifreTekrar" aria-label="Şifreyi göster">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-12 mt-1" id="kurallar">
+                    <div class="h-pw-rules" id="pwRulesKayit">
+                        <span class="h-pw-rule" data-rule="len">En az 8 karakter</span>
+                        <span class="h-pw-rule" data-rule="upper">Büyük harf</span>
+                        <span class="h-pw-rule" data-rule="digit">Rakam</span>
+                        <span class="h-pw-rule" data-rule="special">Özel karakter</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">Kaydı tamamla</button>
+        </form>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: betikler}"></th:block>
+</body>
+</html>

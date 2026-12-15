@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Giriş')}"></head>
+<body class="h-auth-body">
+<main class="h-auth-shell">
+    <section class="h-auth-hero">
+        <div>
+            <div class="d-inline-flex align-items-center gap-2 mb-4">
+                <span class="h-brand-mark h-brand-mark--soft">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="h-brand-name">Hastane Randevu</span>
+            </div>
+            <h1 class="h3 fw-bold mb-3 lh-sm">Sağlık hizmetlerinize hızlı ve güvenli erişim</h1>
+            <p class="mb-0 h-auth-lead">
+                Hasta, doktor, banko ve hastane yönetimi için tek merkezden randevu ve poliklinik yönetimi.
+            </p>
+        </div>
+
+        <div class="d-none d-md-flex flex-column gap-3 mt-4 pt-2">
+            <div class="h-auth-feature">
+                <span class="h-auth-feature-dot">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Uygun doktor ve saatleri anında görüntüleyin</span>
+            </div>
+            <div class="h-auth-feature">
+                <span class="h-auth-feature-dot">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <span>Rol tabanlı gizlilik ve güvenli kimlik doğrulama</span>
+            </div>
+            <div class="h-auth-feature">
+                <span class="h-auth-feature-dot">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+                </span>
+                <span>Randevu onay ve durum bildirimlerini takip edin</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="h-auth-panel d-flex flex-column justify-content-center">
+        <!-- Çıkış sonrası 3 saniyelik sade dairesel sayaç -->
+        <div th:if="${param.cikis}" id="cikisGecisAlani" class="h-logout-view" role="status" aria-live="polite">
+            <div class="h-logout-ring">
+                <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true">
+                    <circle class="h-logout-ring-track" cx="44" cy="44" r="37"></circle>
+                    <circle class="h-logout-ring-prog" cx="44" cy="44" r="37"></circle>
+                </svg>
+                <span class="h-logout-ring-num" id="cikisSayac">3</span>
+            </div>
+
+            <h2 class="h4 fw-bold mb-2">Güvenli çıkış yaptınız</h2>
+            <p class="text-secondary small mb-4">Giriş ekranına yönlendiriliyorsunuz…</p>
+
+            <a th:href="@{/giris}" id="hemenGirisBtn" class="btn btn-outline-primary btn-sm px-4 rounded-pill">
+                Hemen devam et
+            </a>
+        </div>
+
+        <!-- Giriş formu (çıkış anında gizli, 3 saniye sonunda animasyonla açılır) -->
+        <div id="girisFormAlani" th:classappend="${param.cikis} ? 'd-none'">
+            <div class="mb-4">
+                <h2 class="h4 fw-bold mb-1">Hoş geldiniz</h2>
+                <p class="text-secondary small mb-0">Devam etmek için e-posta adresiniz ve şifrenizle giriş yapın.</p>
+            </div>
+
+            <div th:if="${param.hata}" class="h-alert h-alert-danger" role="alert">
+                <svg class="h-alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <div>E-posta veya şifre hatalı. Art arda 5 yanlış denemeden sonra hesap 15 dakika kilitlenir.</div>
+            </div>
+            <div th:if="${param.suresiDoldu}" class="h-alert h-alert-warning" role="alert">
+                <svg class="h-alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div>Geçici şifrenizin süresi doldu. Hastane yönetimiyle iletişime geçin.</div>
+            </div>
+            <div th:if="${param.sifreDegisti}" class="h-alert h-alert-success" role="status">
+                <svg class="h-alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <div>Şifreniz değişti, yeni şifrenizle giriş yapabilirsiniz.</div>
+            </div>
+            <div th:if="${param.kayitOldu}" class="h-alert h-alert-success" role="status">
+                <svg class="h-alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <div>Kaydınız oluşturuldu, giriş yapabilirsiniz.</div>
+            </div>
+
+            <form th:action="@{/giris}" method="post">
+                <div class="mb-3">
+                    <label for="eposta" class="form-label">E-posta adresi</label>
+                    <input type="email" id="eposta" name="eposta" class="form-control" placeholder="ornek@eposta.com"
+                           autocomplete="username" required autofocus>
+                </div>
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label for="sifre" class="form-label mb-0">Şifre</label>
+                        <a th:href="@{/sifremi-unuttum}" class="small text-decoration-none fw-medium">Şifremi unuttum</a>
+                    </div>
+                    <div class="h-pw-wrap">
+                        <input type="password" id="sifre" name="sifre" class="form-control" placeholder="••••••••"
+                               autocomplete="current-password" required>
+                        <button type="button" class="h-pw-toggle" data-pw-toggle="sifre" aria-label="Şifreyi göster">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100">Giriş yap</button>
+            </form>
+
+            <div class="mt-4 pt-3 border-top text-center small text-secondary">
+                Hesabınız yok mu? <a th:href="@{/kayit}" class="fw-semibold text-decoration-none">Hasta kaydı oluştur</a>
+            </div>
+        </div>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: betikler}"></th:block>
+<script th:src="@{/js/giris.js}" defer></script>
+</body>
+</html>

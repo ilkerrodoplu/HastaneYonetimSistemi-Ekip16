@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Yönetim')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: adminMenu('anasayfa')}"></nav>
+<main id="icerik" class="container h-main">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Yönetim Paneli</h1>
+            <p class="h-page-sub">Bekleyen onayları takip edin ve hastane kaynaklarını tek ekrandan yönetin.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-soft btn-sm" th:href="@{/admin/randevular}">Günün randevuları</a>
+            <a class="btn btn-primary btn-sm" th:href="@{/admin/onay-bekleyenler}">Onay kuyruğu</a>
+        </div>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <!-- Bekleyen İşler KPI -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <a class="h-kpi" th:href="@{/admin/onay-bekleyenler}">
+                <div>
+                    <div class="h-kpi-value" th:text="${onayBekleyenSayisi}">0</div>
+                    <div class="h-kpi-label">Onay bekleyen online randevu</div>
+                    <div class="small fw-semibold mt-2 text-primary">İncele ve onayla &rarr;</div>
+                </div>
+                <div class="h-kpi-icon" th:classappend="${onayBekleyenSayisi > 0} ? 'amber' : 'emerald'">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a class="h-kpi" th:href="@{/admin/izinler}">
+                <div>
+                    <div class="h-kpi-value" th:text="${bekleyenIzinSayisi}">0</div>
+                    <div class="h-kpi-label">Bekleyen doktor izin talebi</div>
+                    <div class="small fw-semibold mt-2 text-primary">Talepleri değerlendir &rarr;</div>
+                </div>
+                <div class="h-kpi-icon" th:classappend="${bekleyenIzinSayisi > 0} ? 'amber' : 'blue'">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Operasyon ve Raporlar -->
+    <div class="mb-4">
+        <h2 class="h6 h-overline text-secondary mb-3">Operasyon ve Takip</h2>
+        <div class="row g-3">
+            <div class="col-sm-6 col-lg-3">
+                <a class="h-quick-tile" th:href="@{/admin/onay-bekleyenler}">
+                    <span class="icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    </span>
+                    <div>
+                        <div class="fw-bold">Onay Bekleyenler</div>
+                        <div class="small text-secondary">Online talepler</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <a class="h-quick-tile" th:href="@{/admin/randevular}">
+                    <span class="icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    </span>
+                    <div>
+                        <div class="fw-bold">Randevular</div>
+                        <div class="small text-secondary">Günlük liste &amp; iptal</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <a class="h-quick-tile" th:href="@{/admin/yogunluk}">
+                    <span class="icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </span>
+                    <div>
+                        <div class="fw-bold">Doktor Yoğunluğu</div>
+                        <div class="small text-secondary">Tarih aralığı raporu</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <a class="h-quick-tile" th:href="@{/admin/izinler}">
+                    <span class="icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    </span>
+                    <div>
+                        <div class="fw-bold">İzin Talepleri</div>
+                        <div class="small text-secondary">Onay ve red işlemleri</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kurumsal Yapı ve Hesaplar -->
+    <div>
+        <h2 class="h6 h-overline text-secondary mb-3">Kurumsal Yapı ve Hesaplar</h2>
+        <div class="row g-3">
+            <div class="col-sm-6 col-lg-4">
+                <a class="h-quick-tile" th:href="@{/admin/branslar}">
+                    <span class="icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </span>
+                    <div>
+                        <div class="fw-bold">Branşlar</div>
+                        <div class="small text-secondary">Branş ve muayene süreleri</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <a class="h-quick-tile" th:href="@{/admin/poliklinikler}">
+                    <span class="icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4 8 4v14M9 21v-6h6v6"/></svg>
+                    </span>
+                    <div>
+                        <div class="fw-bold">Poliklinikler</div>
+                        <div class="small text-secondary">Poliklinik ve konum tanımları</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <a class="h-quick-tile" th:href="@{/admin/doktorlar}">
+                    <span class="icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </span>
+                    <div>
+                        <div class="fw-bold">Doktorlar</div>
+                        <div class="small text-secondary">Hesaplar ve çalışma saatleri</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <a class="h-quick-tile" th:href="@{/admin/personeller}">
+                    <span class="icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    </span>
+                    <div>
+                        <div class="fw-bold">Personeller</div>
+                        <div class="small text-secondary">Banko görevlisi hesapları</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <a class="h-quick-tile" th:href="@{/admin/hastalar}">
+                    <span class="icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </span>
+                    <div>
+                        <div class="fw-bold">Hastalar</div>
+                        <div class="small text-secondary">Hasta arama, kart ve düzeltme</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <a class="h-quick-tile" th:href="@{/admin/islem-kayitlari}">
+                    <span class="icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </span>
+                    <div>
+                        <div class="fw-bold">İşlem Kayıtları</div>
+                        <div class="small text-secondary">Denetim ve sistem izi</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4" th:if="${superAdmin}">
+                <a class="h-quick-tile h-quick-tile--gold" th:href="@{/admin/adminler}">
+                    <span class="icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </span>
+                    <div>
+                        <div class="fw-bold">Adminler <span class="h-pill h-pill-gold h-pill-nodot ms-1">Süper</span></div>
+                        <div class="small text-secondary">Yönetici hesapları</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

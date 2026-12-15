@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="bas(baslik)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta th:if="${_csrf != null}" name="_csrf" th:content="${_csrf.token}">
+    <meta th:if="${_csrf != null}" name="_csrf_header" th:content="${_csrf.headerName}">
+    <title th:text="${baslik} + ' · Hastane Randevu'">Hastane Randevu</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230b5d51'/%3E%3Cpath d='M15 9h6v6h6v6h-6v6h-6v-6H9v-6h6V9z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/hastane.css}">
+</head>
+<body>
+
+<!-- Marka logosu -->
+<span th:fragment="markaIkon" class="h-brand-mark" aria-hidden="true">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+        <path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3z" fill="currentColor"/>
+    </svg>
+</span>
+
+<!-- Dört menünün ortak sağ tarafı: şifre değiştir ve çıkış -->
+<div th:fragment="hesapAlani(sayfa)" class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+    <a class="btn btn-sm" th:classappend="${sayfa == 'sifre'} ? 'btn-primary' : 'btn-soft'"
+       th:href="@{/sifre-degistir}">Şifre değiştir</a>
+    <form th:action="@{/cikis}" method="post">
+        <button type="submit" class="btn btn-soft btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Çıkış
+        </button>
+    </form>
+</div>
+
+<!-- ===================== HASTA MENÜSÜ ===================== -->
+<nav th:fragment="hastaMenu(sayfa)" class="navbar navbar-expand-lg h-nav" aria-label="Hasta menüsü">
+    <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 z-3 btn btn-primary btn-sm" href="#icerik">İçeriğe geç</a>
+    <div class="container">
+        <a class="h-brand me-3" th:href="@{/hasta}">
+            <span th:replace="~{parcalar/sayfa :: markaIkon}"></span>
+            <span>Hastane Randevu</span>
+            <span class="h-role-tag d-none d-sm-inline-block">Hasta</span>
+        </a>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#hastaNav"
+                aria-controls="hastaNav" aria-expanded="false" aria-label="Menüyü aç">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="hastaNav">
+            <ul class="navbar-nav me-auto gap-1 mt-2 mt-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'randevular'} ? 'active'"
+                       th:attr="aria-current=${sayfa == 'randevular'} ? 'page'" th:href="@{/hasta}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        Randevularım
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'randevu-al'} ? 'active'"
+                       th:attr="aria-current=${sayfa == 'randevu-al'} ? 'page'" th:href="@{/hasta/randevu-al}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                        Randevu al
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'bildirimler'} ? 'active'"
+                       th:attr="aria-current=${sayfa == 'bildirimler'} ? 'page'" th:href="@{/hasta/bildirimler}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        Bildirimler
+                        <span th:if="${okunmamisBildirim != null and okunmamisBildirim > 0}" class="badge rounded-pill text-bg-danger ms-1">
+                            <span th:text="${okunmamisBildirim}">2</span><span class="visually-hidden"> okunmamış</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'profil'} ? 'active'"
+                       th:attr="aria-current=${sayfa == 'profil'} ? 'page'" th:href="@{/hasta/profil}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Profilim
+                    </a>
+                </li>
+            </ul>
+            <div th:replace="~{parcalar/sayfa :: hesapAlani(${sayfa})}"></div>
+        </div>
+    </div>
+</nav>
+
+<!-- ===================== DOKTOR MENÜSÜ ===================== -->
+<nav th:fragment="doktorMenu(sayfa)" class="navbar navbar-expand-lg h-nav" aria-label="Doktor menüsü">
+    <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 z-3 btn btn-primary btn-sm" href="#icerik">İçeriğe geç</a>
+    <div class="container">
+        <a class="h-brand me-3" th:href="@{/doktor}">
+            <span th:replace="~{parcalar/sayfa :: markaIkon}"></span>
+            <span>Hastane Randevu</span>
+            <span class="h-role-tag d-none d-sm-inline-block">Doktor</span>
+        </a>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#doktorNav"
+                aria-controls="doktorNav" aria-expanded="false" aria-label="Menüyü aç">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="doktorNav">
+            <ul class="navbar-nav me-auto gap-1 mt-2 mt-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'takvim'} ? 'active'"
+                       th:attr="aria-current=${sayfa == 'takvim'} ? 'page'" th:href="@{/doktor}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        Takvim
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'izinler'} ? 'active'"
+                       th:attr="aria-current=${sayfa == 'izinler'} ? 'page'" th:href="@{/doktor/izinler}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                        İzinlerim
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'calisma-saatleri'} ? 'active'"
+                       th:attr="aria-current=${sayfa == 'calisma-saatleri'} ? 'page'" th:href="@{/doktor/calisma-saatleri}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                        Branş ve Saatlerim
+                    </a>
+                </li>
+            </ul>
+            <div th:replace="~{parcalar/sayfa :: hesapAlani(${sayfa})}"></div>
+        </div>
+    </div>
+</nav>
+
+<!-- ===================== PERSONEL MENÜSÜ ===================== -->
+<nav th:fragment="personelMenu(sayfa)" class="navbar navbar-expand-lg h-nav" aria-label="Personel menüsü">
+    <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 z-3 btn btn-primary btn-sm" href="#icerik">İçeriğe geç</a>
+    <div class="container">
+        <a class="h-brand me-3" th:href="@{/personel}">
+            <span th:replace="~{parcalar/sayfa :: markaIkon}"></span>
+            <span>Hastane Randevu</span>
+            <span class="h-role-tag d-none d-sm-inline-block">Banko</span>
+        </a>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#personelNav"
+                aria-controls="personelNav" aria-expanded="false" aria-label="Menüyü aç">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="personelNav">
+            <ul class="navbar-nav me-auto gap-1 mt-2 mt-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'randevular'} ? 'active'"
+                       th:attr="aria-current=${sayfa == 'randevular'} ? 'page'" th:href="@{/personel}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        Randevular
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'hastalar'} ? 'active'"
+                       th:attr="aria-current=${sayfa == 'hastalar'} ? 'page'" th:href="@{/personel/hastalar}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        Hasta Ara
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'hasta-yeni'} ? 'active'"
+                       th:attr="aria-current=${sayfa == 'hasta-yeni'} ? 'page'" th:href="@{/personel/hastalar/yeni}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                        Yeni Hasta
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'randevu-ver'} ? 'active'"
+                       th:attr="aria-current=${sayfa == 'randevu-ver'} ? 'page'" th:href="@{/personel/randevu-ver}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                        Randevu Ver
+                    </a>
+                </li>
+            </ul>
+            <div th:replace="~{parcalar/sayfa :: hesapAlani(${sayfa})}"></div>
+        </div>
+    </div>
+</nav>
+
+<!-- ===================== ADMIN MENÜSÜ ===================== -->
+<nav th:fragment="adminMenu(sayfa)" class="navbar navbar-expand-xl h-nav" aria-label="Yönetim menüsü">
+    <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 z-3 btn btn-primary btn-sm" href="#icerik">İçeriğe geç</a>
+    <div class="container">
+        <a class="h-brand me-3" th:href="@{/admin}">
+            <span th:replace="~{parcalar/sayfa :: markaIkon}"></span>
+            <span>Hastane Randevu</span>
+            <span class="h-role-tag d-none d-sm-inline-block" th:classappend="${superAdmin} ? 'gold'"
+                  th:text="${superAdmin} ? 'Süper Admin' : 'Yönetim'">Yönetim</span>
+        </a>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav"
+                aria-controls="adminNav" aria-expanded="false" aria-label="Menüyü aç">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="adminNav">
+            <ul class="navbar-nav me-auto gap-1 mt-2 mt-xl-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'anasayfa'} ? 'active'" th:href="@{/admin}">Özet</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'onay-bekleyenler'} ? 'active'" th:href="@{/admin/onay-bekleyenler}">Onaylar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'randevular'} ? 'active'" th:href="@{/admin/randevular}">Randevular</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'izinler'} ? 'active'" th:href="@{/admin/izinler}">İzinler</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${sayfa == 'yogunluk'} ? 'active'" th:href="@{/admin/yogunluk}">Yoğunluk</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"
+                       th:classappend="${sayfa == 'branslar' or sayfa == 'poliklinikler' or sayfa == 'doktorlar' or sayfa == 'personeller' or sayfa == 'hastalar' or sayfa == 'adminler' or sayfa == 'islem-kayitlari'} ? 'active'">
+                        Kurumsal &amp; Hesaplar
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" th:classappend="${sayfa == 'branslar'} ? 'active'" th:href="@{/admin/branslar}">Branşlar</a></li>
+                        <li><a class="dropdown-item" th:classappend="${sayfa == 'poliklinikler'} ? 'active'" th:href="@{/admin/poliklinikler}">Poliklinikler</a></li>
+                        <li><hr class="dropdown-divider my-1"></li>
+                        <li><a class="dropdown-item" th:classappend="${sayfa == 'doktorlar'} ? 'active'" th:href="@{/admin/doktorlar}">Doktorlar</a></li>
+                        <li><a class="dropdown-item" th:classappend="${sayfa == 'personeller'} ? 'active'" th:href="@{/admin/personeller}">Personeller</a></li>
+                        <li><a class="dropdown-item" th:classappend="${sayfa == 'hastalar'} ? 'active'" th:href="@{/admin/hastalar}">Hastalar</a></li>
+                        <li><hr class="dropdown-divider my-1"></li>
+                        <li><a class="dropdown-item" th:classappend="${sayfa == 'islem-kayitlari'} ? 'active'" th:href="@{/admin/islem-kayitlari}">İşlem Kayıtları</a></li>
+                        <li th:if="${superAdmin}"><hr class="dropdown-divider my-1"></li>
+                        <li th:if="${superAdmin}">
+                            <a class="dropdown-item" th:classappend="${sayfa == 'adminler'} ? 'active'" th:href="@{/admin/adminler}">Adminler</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-2 mt-2 mt-xl-0">
+                <a class="btn btn-sm" th:classappend="${sayfa == 'sifre'} ? 'btn-primary' : 'btn-soft'"
+                   th:href="@{/sifre-degistir}">Şifre değiştir</a>
+                <form th:action="@{/cikis}" method="post">
+                    <button type="submit" class="btn btn-soft btn-sm">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        Çıkış
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ===================== ORTAK MESAJLAR ===================== -->
+<div th:fragment="mesajlar">
+    <div th:if="${basari}" class="h-alert h-alert-success" role="status">
+        <svg class="h-alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <div class="flex-grow-1" th:text="${basari}">başarı</div>
+    </div>
+    <div th:if="${hata}" class="h-alert h-alert-danger" role="alert">
+        <svg class="h-alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div class="flex-grow-1" th:text="${hata}">hata</div>
+    </div>
+</div>
+
+<!-- Form doğrulama hataları -->
+<div th:fragment="hatalar" th:if="${hatalar != null and !#lists.isEmpty(hatalar)}" class="h-alert h-alert-danger" role="alert">
+    <svg class="h-alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <ul class="mb-0 ps-3">
+        <li th:each="h : ${hatalar}" th:text="${h}">hata</li>
+    </ul>
+</div>
+
+<!-- ===================== DURUM ROZETLERİ ===================== -->
+<span th:fragment="durumRozeti(kod, etiket)" class="h-pill"
+      th:classappend="${kod == 'ONAY_BEKLIYOR'} ? 'h-pill-amber'
+                    : (${kod == 'PLANLANDI'} ? 'h-pill-emerald'
+                    : (${kod == 'GELDI'} ? 'h-pill-blue'
+                    : (${kod == 'TAMAMLANDI'} ? 'h-pill-teal'
+                    : (${kod == 'REDDEDILDI'} ? 'h-pill-red'
+                    : (${kod == 'GELMEDI'} ? 'h-pill-orange' : 'h-pill-slate')))))"
+      th:text="${etiket}">Durum</span>
+
+<span th:fragment="izinDurumuRozeti(durum)" class="h-pill"
+      th:classappend="${#strings.toString(durum) == 'ONAYLANDI'} ? 'h-pill-emerald'
+                    : (${#strings.toString(durum) == 'REDDEDILDI'} ? 'h-pill-red' : 'h-pill-amber')"
+      th:text="${#strings.toString(durum) == 'ONAYLANDI'} ? 'Onaylandı'
+             : (${#strings.toString(durum) == 'REDDEDILDI'} ? 'Reddedildi' : 'Bekliyor')">Bekliyor</span>
+
+<span th:fragment="kanalRozeti(kanal)" class="h-pill h-pill-nodot"
+      th:classappend="${#strings.toString(kanal) == 'ONLINE'} ? 'h-pill-blue' : 'h-pill-slate'"
+      th:text="${#strings.toString(kanal) == 'ONLINE'} ? 'Online' : 'Banko'">Online</span>
+
+<span th:fragment="aktifRozeti(aktif)" class="h-pill"
+      th:classappend="${aktif} ? 'h-pill-emerald' : 'h-pill-slate'"
+      th:text="${aktif} ? 'Aktif' : 'Pasif'">Aktif</span>
+
+<span th:fragment="gunAdi(gun)" th:switch="${#strings.toString(gun)}">
+    <th:block th:case="'PAZARTESI'">Pazartesi</th:block>
+    <th:block th:case="'SALI'">Salı</th:block>
+    <th:block th:case="'CARSAMBA'">Çarşamba</th:block>
+    <th:block th:case="'PERSEMBE'">Perşembe</th:block>
+    <th:block th:case="'CUMA'">Cuma</th:block>
+    <th:block th:case="'CUMARTESI'">Cumartesi</th:block>
+    <th:block th:case="'PAZAR'">Pazar</th:block>
+    <th:block th:case="*" th:text="${gun}">Gün</th:block>
+</span>
+
+<span th:fragment="iptalKaynagiMetni(kaynak)" th:switch="${#strings.toString(kaynak)}">
+    <th:block th:case="'HASTA'">Hasta</th:block>
+    <th:block th:case="'DOKTOR'">Doktor</th:block>
+    <th:block th:case="'ADMIN'">Yönetim</th:block>
+    <th:block th:case="'SISTEM'">Sistem</th:block>
+    <th:block th:case="*" th:text="${kaynak}">-</th:block>
+</span>
+
+<!-- ===================== ALT BİLGİ VE BETİK ===================== -->
+<th:block th:fragment="alt">
+    <footer class="h-footer mt-auto">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>Hastane Randevu Yönetim Sistemi</span>
+            <span>Güvenli Klinik Portalı</span>
+        </div>
+    </footer>
+    <th:block th:replace="~{parcalar/sayfa :: betikler}"></th:block>
+</th:block>
+
+<!-- Menüsü olmayan sayfalar (giriş, kayıt, hata) alt bilgi yerine doğrudan bunu kullanır. -->
+<th:block th:fragment="betikler">
+    <script th:src="@{/vendor/bootstrap/bootstrap.bundle.min.js}" defer></script>
+    <script th:src="@{/js/hastane.js}" defer></script>
+</th:block>
+
+</body>
+</html>

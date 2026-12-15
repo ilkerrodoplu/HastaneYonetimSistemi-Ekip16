@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Adminler')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: adminMenu('adminler')}"></nav>
+<main id="icerik" class="container h-main">
+    <div class="h-page-head">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <h1 class="h-page-title">Admin Yönetimi</h1>
+                <span class="h-pill h-pill-gold h-pill-nodot">Süper Admin</span>
+            </div>
+            <p class="h-page-sub">Yeni yönetici hesabı oluşturun veya mevcut admin hesaplarını pasife alın.</p>
+        </div>
+        <a th:href="@{/admin}" class="btn btn-soft btn-sm">Yönetim özeti</a>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+    <div th:replace="~{parcalar/sayfa :: hatalar}"></div>
+
+    <div class="row g-4">
+        <!-- Yeni Admin Ekle -->
+        <div class="col-lg-4">
+            <section class="h-card h-card-elevated">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">Yeni Admin Ekle</h2>
+                </div>
+                <div class="h-card-body">
+                    <form th:action="@{/admin/adminler}" th:object="${form}" method="post">
+                        <div class="mb-3">
+                            <label for="ad" class="form-label">Ad</label>
+                            <input id="ad" th:field="*{ad}" class="form-control" maxlength="100" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="soyad" class="form-label">Soyad</label>
+                            <input id="soyad" th:field="*{soyad}" class="form-control" maxlength="100" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="eposta" class="form-label">E-posta</label>
+                            <input type="email" id="eposta" th:field="*{eposta}" class="form-control" maxlength="150" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="telefon" class="form-label">Telefon <span class="text-secondary fw-normal">(isteğe bağlı)</span></label>
+                            <input type="tel" id="telefon" th:field="*{telefon}" class="form-control" maxlength="20">
+                        </div>
+                        <p class="small text-secondary mb-3">
+                            Yeni admin hesabı şifresiz açılır; geçici şifre e-postasına otomatik iletilir.
+                        </p>
+                        <button type="submit" class="btn btn-primary w-100">Admin ekle</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- Admin Listesi -->
+        <div class="col-lg-8">
+            <section class="h-card h-card-elevated">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">
+                        Yöneticiler
+                        <span class="h-pill h-pill-slate h-pill-nodot tabular-nums" th:text="${#lists.size(adminler)}">0</span>
+                    </h2>
+                </div>
+                <div class="h-table-wrap">
+                    <table class="h-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">Ad Soyad</th>
+                            <th scope="col">E-posta</th>
+                            <th scope="col">Tip</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col" class="text-end">İşlem</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="a : ${adminler}">
+                            <td class="fw-semibold text-dark" th:text="${a.ad + ' ' + a.soyad}">Ad Soyad</td>
+                            <td class="small text-secondary" th:text="${a.eposta}">admin@hastane.test</td>
+                            <td>
+                                <span class="h-pill h-pill-nodot"
+                                      th:classappend="${a.adminTipi.name() == 'SUPER'} ? 'h-pill-gold' : 'h-pill-blue'"
+                                      th:text="${a.adminTipi.name() == 'SUPER'} ? 'Süper Admin' : 'Admin'">Admin</span>
+                            </td>
+                            <td><span th:replace="~{parcalar/sayfa :: aktifRozeti(${a.aktif})}"></span></td>
+                            <td class="text-end text-nowrap">
+                                <div class="d-inline-flex flex-column align-items-end gap-2">
+                                    <form th:if="${a.adminTipi.name() != 'SUPER' and a.aktif and a.sifreGeciciMi}" method="post"
+                                          th:action="@{/admin/adminler/{id}/gecici-sifre(id=${@gizli.gizle('admin', a.id)})}"
+                                          data-confirm="Eski geçici şifre geçersiz olacak ve e-postaya yenisi gönderilecek. Devam edilsin mi?">
+                                        <button type="submit" class="btn btn-soft btn-sm">Geçici şifreyi yenile</button>
+                                    </form>
+                                    <form th:if="${a.adminTipi.name() != 'SUPER'}"
+                                          th:action="@{/admin/adminler/{id}/aktif(id=${@gizli.gizle('admin', a.id)})}" method="post"
+                                          th:attr="data-confirm=${a.aktif} ? 'Bu admin hesabı pasife alınsın mı?' : 'Bu admin hesabı yeniden aktifleştirilsin mi?'">
+                                        <input type="hidden" name="aktif" th:value="${!a.aktif}">
+                                        <button type="submit" class="btn btn-sm"
+                                                th:classappend="${a.aktif} ? 'btn-soft-danger' : 'btn-soft-success'"
+                                                th:text="${a.aktif} ? 'Pasife al' : 'Aktifleştir'">Pasife al</button>
+                                    </form>
+                                </div>
+                                <span th:if="${a.adminTipi.name() == 'SUPER'}" class="small text-secondary">Korumalı</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Branşlar')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: adminMenu('branslar')}"></nav>
+<main id="icerik" class="container h-main">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Branşlar</h1>
+            <p class="h-page-sub">Tıbbi branşları ve branşa özel muayene sürelerini tanımlayın.</p>
+        </div>
+        <a th:href="@{/admin/poliklinikler}" class="btn btn-soft btn-sm">Polikliniklere geç &rarr;</a>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <div class="row g-4">
+        <!-- Yeni Branş -->
+        <div class="col-lg-4">
+            <section class="h-card h-card-elevated">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">Yeni Branş Ekle</h2>
+                </div>
+                <div class="h-card-body">
+                    <form th:action="@{/admin/branslar}" method="post">
+                        <div class="mb-3">
+                            <label for="ad" class="form-label">Branş adı</label>
+                            <input id="ad" name="ad" class="form-control" maxlength="100" placeholder="Örn. Kardiyoloji" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="randevuSuresiDk" class="form-label">Randevu süresi (dakika)</label>
+                            <input type="number" id="randevuSuresiDk" name="randevuSuresiDk" class="form-control tabular-nums"
+                                   min="5" max="240" value="20" required>
+                            <div class="form-text">5 ile 240 dakika arasında olmalıdır.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Branş ekle</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- Branş Listesi -->
+        <div class="col-lg-8">
+            <section class="h-card h-card-elevated">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">
+                        Kayıtlı Branşlar
+                        <span class="h-pill h-pill-slate h-pill-nodot tabular-nums" th:text="${#lists.size(branslar)}">0</span>
+                    </h2>
+                </div>
+
+                <div th:if="${#lists.isEmpty(branslar)}" class="h-empty">
+                    <p class="fw-semibold text-dark mb-1">Henüz branş tanımlanmamış</p>
+                    <p class="small mb-0">Soldaki formdan ilk branşı ekleyebilirsiniz.</p>
+                </div>
+
+                <div th:unless="${#lists.isEmpty(branslar)}" class="h-table-wrap">
+                    <table class="h-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">Branş Adı</th>
+                            <th scope="col">Muayene Süresi</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col" class="text-end">İşlemler</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="b : ${branslar}">
+                            <td class="fw-semibold text-dark" th:text="${b.ad}">Dahiliye</td>
+                            <td class="tabular-nums">
+                                <span class="h-pill h-pill-teal h-pill-nodot" th:text="${b.randevuSuresiDk + ' dk'}">20 dk</span>
+                            </td>
+                            <td><span th:replace="~{parcalar/sayfa :: aktifRozeti(${b.aktif})}"></span></td>
+                            <td class="text-end text-nowrap">
+                                <div class="d-inline-flex gap-2">
+                                    <button type="button" class="btn btn-soft btn-sm"
+                                            data-bs-toggle="modal" data-bs-target="#bransDuzenleModal"
+                                            th:attr="data-modal-action=@{/admin/branslar/{id}(id=${@gizli.gizle('brans', b.id)})},
+                                                     data-ad=${b.ad},
+                                                     data-sure=${b.randevuSuresiDk}">
+                                        Düzenle
+                                    </button>
+                                    <form th:action="@{/admin/branslar/{id}/aktif(id=${@gizli.gizle('brans', b.id)})}" method="post"
+                                          th:attr="data-confirm=${b.aktif} ? 'Bu branş pasife alınsın mı? Bağlı poliklinik ve doktorlara yeni randevu verilemez.' : null">
+                                        <input type="hidden" name="aktif" th:value="${!b.aktif}">
+                                        <button type="submit" class="btn btn-sm"
+                                                th:classappend="${b.aktif} ? 'btn-soft-danger' : 'btn-soft-success'"
+                                                th:text="${b.aktif} ? 'Pasife al' : 'Aktifleştir'">Pasife al</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<!-- Branş Düzenleme Modalı -->
+<div class="modal fade" id="bransDuzenleModal" tabindex="-1" aria-labelledby="bransModalBaslik" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form th:action="@{/admin/branslar}" method="post">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-bold" id="bransModalBaslik">Branş Düzenle</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="editBransAd" class="form-label">Branş adı</label>
+                        <input id="editBransAd" name="ad" data-fill="ad" class="form-control" maxlength="100" required>
+                    </div>
+                    <div class="mb-2">
+                        <label for="editBransSure" class="form-label">Randevu süresi (dakika)</label>
+                        <input type="number" id="editBransSure" name="randevuSuresiDk" data-fill="sure"
+                               class="form-control tabular-nums" min="5" max="240" required>
+                        <div class="form-text">Süre değişikliği mevcut randevuların bitiş saatini etkilemez.</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Vazgeç</button>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

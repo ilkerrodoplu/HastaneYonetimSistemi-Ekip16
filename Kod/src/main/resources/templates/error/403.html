@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Yetkisiz erişim')}"></head>
+<body class="h-auth-body">
+<main class="h-auth-shell compact text-center">
+    <section class="h-auth-panel py-5">
+        <div class="h-kpi-icon amber h-kpi-icon--lg mx-auto mb-3">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div class="h-overline small text-secondary mb-1">Hata 403</div>
+        <h1 class="h3 fw-bold mb-2">Bu sayfa için yetkiniz yok</h1>
+        <p class="text-secondary mb-4">Giriş yaptığınız hesap bu kaynağa erişim iznine sahip değil.</p>
+        <div class="d-flex justify-content-center gap-2">
+            <a th:href="@{/}" class="btn btn-primary">Ana sayfaya dön</a>
+            <a th:href="@{/giris}" class="btn btn-soft">Giriş ekranı</a>
+        </div>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: betikler}"></th:block>
+</body>
+</html>

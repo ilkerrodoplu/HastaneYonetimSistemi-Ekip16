@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Şifremi unuttum')}"></head>
+<body class="h-auth-body">
+<main class="h-auth-shell compact">
+    <section class="h-auth-panel">
+        <div class="d-flex align-items-center gap-2 mb-4">
+            <span th:replace="~{parcalar/sayfa :: markaIkon}"></span>
+            <span class="h-brand-name">Hastane Randevu</span>
+        </div>
+
+        <h1 class="h4 fw-bold mb-2">Şifremi unuttum</h1>
+        <p class="text-secondary small mb-4">
+            Kayıtlı e-posta adresinizi girin. Hesabınız etkinse 6 haneli bir doğrulama kodu gönderilir.
+        </p>
+
+        <form th:action="@{/sifremi-unuttum}" method="post">
+            <div class="mb-4">
+                <label for="eposta" class="form-label">E-posta adresi</label>
+                <input type="email" id="eposta" name="eposta" class="form-control" placeholder="ornek@eposta.com"
+                       autocomplete="username" required autofocus>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100">Doğrulama kodu gönder</button>
+        </form>
+
+        <div class="mt-4 pt-3 border-top d-flex flex-wrap justify-content-between gap-2 small">
+            <a th:href="@{/sifre-degistir}" class="fw-semibold text-decoration-none">Kodum var</a>
+            <a th:href="@{/giris}" class="fw-semibold text-decoration-none">Giriş ekranına dön</a>
+        </div>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: betikler}"></th:block>
+</body>
+</html>

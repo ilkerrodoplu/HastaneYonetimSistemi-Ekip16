@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Bildirimler')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: hastaMenu('bildirimler')}"></nav>
+<main id="icerik" class="container h-main h-main--800">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Bildirimler</h1>
+            <p class="h-page-sub">Randevu onayları, iptaller ve sistem duyuruları burada listelenir.</p>
+        </div>
+        <a class="btn btn-soft btn-sm" th:href="@{/hasta}">Randevularım</a>
+    </div>
+
+    <div class="h-card h-card-elevated">
+        <div th:if="${#lists.isEmpty(bildirimler)}" class="h-empty">
+            <div class="h-empty-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <p class="fw-semibold text-dark mb-1">Henüz bildiriminiz yok</p>
+            <p class="small mb-0">Randevu hareketleriniz olduğunda buradan takip edebilirsiniz.</p>
+        </div>
+
+        <ul th:unless="${#lists.isEmpty(bildirimler)}" class="list-group list-group-flush h-list-rounded">
+            <li th:each="b : ${bildirimler}" class="list-group-item px-4 py-3 d-flex justify-content-between align-items-start gap-3"
+                th:classappend="${b.yeni} ? 'h-notif-new'">
+                <div class="d-flex align-items-start gap-2">
+                    <span th:if="${b.yeni}" class="h-pill h-pill-teal h-pill-nodot mt-1">Yeni</span>
+                    <div class="text-dark" th:classappend="${b.yeni} ? 'fw-semibold'" th:text="${b.mesaj}">
+                        Randevunuz onaylandı.
+                    </div>
+                </div>
+                <small class="text-secondary text-nowrap tabular-nums pt-1"
+                       th:text="${#temporals.format(b.zaman, 'dd.MM.yyyy HH:mm')}">12.12.2026 20:45</small>
+            </li>
+        </ul>
+    </div>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

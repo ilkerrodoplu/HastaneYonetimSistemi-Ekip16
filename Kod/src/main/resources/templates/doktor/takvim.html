@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Günlük takvim')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: doktorMenu('takvim')}"></nav>
+<main id="icerik" class="container h-main">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Günlük Takvim</h1>
+            <p class="h-page-sub tabular-nums">
+                Seçilen gün: <strong class="text-dark" th:text="${#temporals.format(tarih, 'dd.MM.yyyy')}">14.12.2026</strong>
+            </p>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="btn-group" role="group" aria-label="Gün değiştir">
+                <a class="btn btn-soft btn-sm" th:href="@{/doktor(tarih=${tarih.minusDays(1)})}" title="Önceki gün">&larr; Önceki</a>
+                <a class="btn btn-soft btn-sm" th:href="@{/doktor}">Bugün</a>
+                <a class="btn btn-soft btn-sm" th:href="@{/doktor(tarih=${tarih.plusDays(1)})}" title="Sonraki gün">Sonraki &rarr;</a>
+            </div>
+            <form th:action="@{/doktor}" method="get" class="d-flex align-items-center gap-2">
+                <label for="tarih" class="visually-hidden">Tarih seç</label>
+                <input type="date" id="tarih" name="tarih" th:value="${tarih}" class="form-control form-control-sm tabular-nums h-date-auto"
+                       data-auto-submit="true" required>
+                <button type="submit" class="btn btn-outline-primary btn-sm">Göster</button>
+            </form>
+        </div>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <section class="h-card h-card-elevated">
+        <div class="h-card-head">
+            <h2 class="h-card-title">
+                Günün Randevuları
+                <span class="h-pill h-pill-teal h-pill-nodot tabular-nums" th:text="${#lists.size(randevular)}">0</span>
+            </h2>
+            <a th:href="@{/doktor/hafta(tarih=${tarih})}" class="btn btn-outline-primary btn-sm">Haftalık takvim</a>
+        </div>
+
+        <div th:if="${#lists.isEmpty(randevular)}" class="h-empty">
+            <div class="h-empty-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <p class="fw-semibold text-dark mb-1">Bu gün için randevu bulunmuyor</p>
+            <p class="small mb-0">Yukarıdan başka bir tarih seçerek diğer günlerin programını görüntüleyebilirsiniz.</p>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(randevular)}" class="h-table-wrap">
+            <table class="h-table">
+                <thead>
+                <tr>
+                    <th scope="col">Saat</th>
+                    <th scope="col">Hasta</th>
+                    <th scope="col">Hasta No</th>
+                    <th scope="col">Kanal</th>
+                    <th scope="col">Durum</th>
+                    <th scope="col" class="text-end">İşlem</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${randevular}">
+                    <td class="tabular-nums text-nowrap">
+                        <span class="fw-bold text-dark" th:text="${#temporals.format(r.baslangic, 'HH:mm')}">10:00</span>
+                        <span class="text-secondary small" th:text="${' – ' + #temporals.format(r.bitis, 'HH:mm')}"> – 10:20</span>
+                    </td>
+                    <td>
+                        <div class="fw-semibold text-dark" th:text="${r.hasta.ad + ' ' + r.hasta.soyad}">Ad Soyad</div>
+                    </td>
+                    <td class="tabular-nums text-secondary small" th:text="${r.hasta.hastaNo}">H00000000</td>
+                    <td>
+                        <span th:replace="~{parcalar/sayfa :: kanalRozeti(${r.kanal})}"></span>
+                    </td>
+                    <td>
+                        <span th:replace="~{parcalar/sayfa :: durumRozeti(${r.durum.kod}, ${r.durum.etiket})}"></span>
+                    </td>
+                    <td class="text-end">
+                        <a class="btn btn-outline-primary btn-sm" th:href="@{/doktor/randevular/{id}(id=${@gizli.gizle('randevu', r.id)})}">
+                            Ayrıntı &amp; Muayene &rarr;
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

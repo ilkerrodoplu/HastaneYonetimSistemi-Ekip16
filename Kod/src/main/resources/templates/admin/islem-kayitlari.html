@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('İşlem kayıtları')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: adminMenu('islem-kayitlari')}"></nav>
+<main id="icerik" class="container h-main">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">İşlem Kayıtları</h1>
+            <p class="h-page-sub">Randevu, izin, hesap ve güvenlik olaylarının son 200 denetim kaydı. Şifre, kod ve klinik not metinleri kaydedilmez.</p>
+        </div>
+        <a th:href="@{/admin}" class="btn btn-soft btn-sm">Yönetim özeti</a>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <section class="h-card h-card-elevated mb-4">
+        <div class="h-card-body">
+            <form th:action="@{/admin/islem-kayitlari}" method="get" class="d-flex flex-wrap align-items-end gap-2">
+                <div>
+                    <label for="tablo" class="form-label">Alan filtresi</label>
+                    <select id="tablo" name="tablo" class="form-select" data-auto-submit="true">
+                        <option value="">Tüm kayıtlar</option>
+                        <option value="randevu" th:selected="${tablo == 'randevu'}">Randevu</option>
+                        <option value="muayene_notu" th:selected="${tablo == 'muayene_notu'}">Muayene notu</option>
+                        <option value="izin" th:selected="${tablo == 'izin'}">İzin</option>
+                        <option value="kullanici" th:selected="${tablo == 'kullanici'}">Şifre / Kullanıcı</option>
+                        <option value="doktor" th:selected="${tablo == 'doktor'}">Doktor hesabı</option>
+                        <option value="personel" th:selected="${tablo == 'personel'}">Personel hesabı</option>
+                        <option value="hasta" th:selected="${tablo == 'hasta'}">Hasta hesabı</option>
+                        <option value="admin" th:selected="${tablo == 'admin'}">Admin hesabı</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Filtrele</button>
+                <a th:if="${!#strings.isEmpty(tablo)}" th:href="@{/admin/islem-kayitlari}" class="btn btn-soft">Temizle</a>
+            </form>
+        </div>
+    </section>
+
+    <section class="h-card h-card-elevated">
+        <div class="h-card-head">
+            <h2 class="h-card-title">
+                Son Kayıtlar
+                <span class="h-pill h-pill-slate h-pill-nodot tabular-nums" th:text="${#lists.size(kayitlar)}">0</span>
+            </h2>
+        </div>
+
+        <div th:if="${#lists.isEmpty(kayitlar)}" class="h-empty">
+            <p class="fw-semibold text-dark mb-1">Henüz işlem kaydı yok</p>
+            <p class="small mb-0">Sistemde işlem yapıldıkça denetim kayıtları burada listelenir.</p>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(kayitlar)}" class="h-table-wrap">
+            <table class="h-table">
+                <thead>
+                <tr>
+                    <th scope="col">Tarih</th>
+                    <th scope="col">Yapan</th>
+                    <th scope="col">Alan</th>
+                    <th scope="col">İşlem</th>
+                    <th scope="col">Değişiklik</th>
+                    <th scope="col">Gerekçe</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="k : ${kayitlar}">
+                    <td class="small tabular-nums text-nowrap text-secondary"
+                        th:text="${#temporals.format(k.tarih, 'dd.MM.yyyy HH:mm:ss')}">14.12.2026 10:00:00</td>
+                    <td>
+                        <div class="fw-semibold text-dark" th:text="${k.yapan}">Sistem</div>
+                        <div class="small text-secondary" th:text="${k.yapanRol}">SISTEM</div>
+                    </td>
+                    <td><span class="h-pill h-pill-slate h-pill-nodot" th:text="${k.tabloAdi}">randevu</span></td>
+                    <td class="fw-medium text-dark small" th:text="${k.islemTuru}">OLUSTURULDU</td>
+                    <td class="small tabular-nums">
+                        <span th:if="${k.eskiDeger != null}" class="text-secondary" th:text="${k.eskiDeger}">ESKI</span>
+                        <span th:if="${k.eskiDeger != null and k.yeniDeger != null}" class="text-secondary"> &rarr; </span>
+                        <span th:if="${k.yeniDeger != null}" class="text-dark fw-medium" th:text="${k.yeniDeger}">YENI</span>
+                        <span th:if="${k.eskiDeger == null and k.yeniDeger == null}" class="text-secondary">-</span>
+                    </td>
+                    <td class="small text-secondary" th:text="${!#strings.isEmpty(k.gerekce) ? k.gerekce : '-'}">-</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>

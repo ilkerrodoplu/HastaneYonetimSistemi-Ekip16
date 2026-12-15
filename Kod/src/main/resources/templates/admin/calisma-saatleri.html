@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Çalışma saatleri')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: adminMenu('doktorlar')}"></nav>
+<main id="icerik" class="container h-main">
+    <a class="h-breadcrumb" th:href="@{/admin/doktorlar}">&larr; Doktor listesine dön</a>
+
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Çalışma Saatleri</h1>
+            <p class="h-page-sub">
+                <strong class="text-dark" th:text="${doktor.tamAd}">Uzm. Dr. Ad Soyad</strong>
+                &middot;
+                <span th:text="${doktor.poliklinik.brans.ad + ' · ' + doktor.poliklinik.ad}">Dahiliye · Dahiliye 1</span>
+            </p>
+        </div>
+        <a th:href="@{/admin/doktorlar/{id}(id=${@gizli.gizle('doktor', doktor.id)})}" class="btn btn-soft btn-sm">Doktor bilgileri</a>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+
+    <div class="row g-4">
+        <!-- Yeni Saat Ekle -->
+        <div class="col-lg-5">
+            <section class="h-card h-card-elevated">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">Çalışma Aralığı Ekle</h2>
+                    <div class="h-seg" role="group" aria-label="Program türü">
+                        <button type="button" class="h-seg-btn active" id="modHaftalik">Haftalık</button>
+                        <button type="button" class="h-seg-btn" id="modTarih">Özel Tarih</button>
+                    </div>
+                </div>
+                <div class="h-card-body">
+                    <form th:action="@{/admin/doktorlar/{id}/calisma-saatleri(id=${@gizli.gizle('doktor', doktor.id)})}" method="post">
+                        <div id="alanGun" class="mb-3">
+                            <label for="gun" class="form-label">Haftanın günü</label>
+                            <select id="gun" name="gun" class="form-select" required>
+                                <option value="">Gün seçin...</option>
+                                <option th:each="g : ${gunler}" th:value="${g.name()}"
+                                        th:text="${g.name() == 'PAZARTESI' ? 'Pazartesi'
+                                                 : (g.name() == 'SALI' ? 'Salı'
+                                                 : (g.name() == 'CARSAMBA' ? 'Çarşamba'
+                                                 : (g.name() == 'PERSEMBE' ? 'Perşembe'
+                                                 : (g.name() == 'CUMA' ? 'Cuma'
+                                                 : (g.name() == 'CUMARTESI' ? 'Cumartesi' : 'Pazar')))))}">Pazartesi</option>
+                            </select>
+                        </div>
+
+                        <div id="alanTarih" class="mb-3 d-none">
+                            <label for="tarih" class="form-label">Tek güne özel tarih</label>
+                            <input type="date" id="tarih" name="tarih" th:min="${bugun}" class="form-control tabular-nums" disabled>
+                            <div class="form-text">Tarihli satır o günün haftalık programının yerine geçer.</div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label for="baslangicSaati" class="form-label">Başlangıç</label>
+                                <input type="time" id="baslangicSaati" name="baslangicSaati" class="form-control tabular-nums"
+                                       value="09:00" required>
+                            </div>
+                            <div class="col-6">
+                                <label for="bitisSaati" class="form-label">Bitiş</label>
+                                <input type="time" id="bitisSaati" name="bitisSaati" class="form-control tabular-nums"
+                                       value="12:00" required>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <button type="button" class="btn btn-soft btn-sm" data-preset-bas="09:00" data-preset-bit="12:00">Sabah (09:00–12:00)</button>
+                            <button type="button" class="btn btn-soft btn-sm" data-preset-bas="13:00" data-preset-bit="17:00">Öğleden sonra (13:00–17:00)</button>
+                        </div>
+
+                        <p class="small text-secondary mb-3">
+                            Öğle arası için aynı güne iki ayrı aralık ekleyebilirsiniz.
+                        </p>
+                        <button type="submit" class="btn btn-primary w-100">Çalışma saati ekle</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Günü diğer günlere kopyala -->
+            <section th:unless="${#lists.isEmpty(calismaSaatleri.?[gun != null])}" class="h-card h-card-elevated mt-4">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">Günü Diğer Günlere Kopyala</h2>
+                </div>
+                <div class="h-card-body">
+                    <form th:action="@{/admin/doktorlar/{id}/calisma-saatleri/kopyala(id=${@gizli.gizle('doktor', doktor.id)})}" method="post">
+                        <div class="mb-3">
+                            <label for="kaynakGun" class="form-label">Kaynak gün</label>
+                            <select id="kaynakGun" name="kaynakGun" class="form-select" required>
+                                <option value="">Gün seçin...</option>
+                                <option th:each="g : ${gunler}" th:value="${g.name()}"
+                                        th:text="${g.name() == 'PAZARTESI' ? 'Pazartesi'
+                                                 : (g.name() == 'SALI' ? 'Salı'
+                                                 : (g.name() == 'CARSAMBA' ? 'Çarşamba'
+                                                 : (g.name() == 'PERSEMBE' ? 'Perşembe'
+                                                 : (g.name() == 'CUMA' ? 'Cuma'
+                                                 : (g.name() == 'CUMARTESI' ? 'Cumartesi' : 'Pazar')))))}">Pazartesi</option>
+                            </select>
+                        </div>
+                        <fieldset class="mb-3">
+                            <legend class="form-label">Hedef günler</legend>
+                            <div class="d-flex flex-wrap gap-2">
+                                <div th:each="g : ${gunler}" class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="hedefGunler"
+                                           th:id="${'hedef_' + g.name()}" th:value="${g.name()}">
+                                    <label class="form-check-label small" th:for="${'hedef_' + g.name()}">
+                                        <span th:replace="~{parcalar/sayfa :: gunAdi(${g})}">Salı</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <button type="submit" class="btn btn-outline-primary w-100">Saatleri kopyala</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- Mevcut Saatler -->
+        <div class="col-lg-7">
+            <section class="h-card h-card-elevated">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">
+                        Tanımlı Çalışma Saatleri
+                        <span class="h-pill h-pill-slate h-pill-nodot tabular-nums" th:text="${#lists.size(calismaSaatleri)}">0</span>
+                    </h2>
+                </div>
+
+                <div th:if="${#lists.isEmpty(calismaSaatleri)}" class="h-empty">
+                    <p class="fw-semibold text-dark mb-1">Henüz çalışma saati tanımlanmamış</p>
+                    <p class="small mb-0">Soldaki formdan haftalık veya tek güne özel çalışma aralığı ekleyin.</p>
+                </div>
+
+                <div th:unless="${#lists.isEmpty(calismaSaatleri)}" class="h-table-wrap">
+                    <table class="h-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">Tür</th>
+                            <th scope="col">Gün / Tarih</th>
+                            <th scope="col">Saat Aralığı</th>
+                            <th scope="col" class="text-end">İşlem</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="c : ${calismaSaatleri}">
+                            <td>
+                                <span th:if="${c.gun != null}" class="h-pill h-pill-teal h-pill-nodot">Haftalık</span>
+                                <span th:if="${c.tarih != null}" class="h-pill h-pill-gold h-pill-nodot">Özel Tarih</span>
+                            </td>
+                            <td class="fw-semibold text-dark tabular-nums">
+                                <th:block th:if="${c.gun != null}">
+                                    <span th:replace="~{parcalar/sayfa :: gunAdi(${c.gun})}">Pazartesi</span>
+                                </th:block>
+                                <span th:if="${c.tarih != null}" th:text="${#temporals.format(c.tarih, 'dd.MM.yyyy')}">20.12.2026</span>
+                            </td>
+                            <td class="tabular-nums fw-medium"
+                                th:text="${#temporals.format(c.baslangicSaati, 'HH:mm') + ' – ' + #temporals.format(c.bitisSaati, 'HH:mm')}">09:00 – 12:00</td>
+                            <td class="text-end">
+                                <form th:action="@{/admin/doktorlar/{id}/calisma-saatleri/{satirId}/sil(id=${@gizli.gizle('doktor', doktor.id)}, satirId=${@gizli.gizle('saat', c.id)})}"
+                                      method="post" data-confirm="Bu çalışma saati satırı silinsin mi? Mevcut randevular etkilenmez.">
+                                    <button type="submit" class="btn btn-soft-danger btn-sm">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+<script th:src="@{/js/calisma-saatleri.js}" defer></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Şifre değiştir')}"></head>
+<body th:class="${oturumAcik} ? '' : 'h-auth-body'">
+
+<!-- ===================== OTURUM AÇIKKEN ŞİFRE DEĞİŞTİRME EKRANI ===================== -->
+<th:block th:if="${oturumAcik}">
+    <th:block th:switch="${oturumRol}">
+        <th:block th:case="'HASTA'">
+            <nav th:replace="~{parcalar/sayfa :: hastaMenu('sifre')}"></nav>
+        </th:block>
+        <th:block th:case="'DOKTOR'">
+            <nav th:replace="~{parcalar/sayfa :: doktorMenu('sifre')}"></nav>
+        </th:block>
+        <th:block th:case="'PERSONEL'">
+            <nav th:replace="~{parcalar/sayfa :: personelMenu('sifre')}"></nav>
+        </th:block>
+        <th:block th:case="'ADMIN'">
+            <nav th:replace="~{parcalar/sayfa :: adminMenu('sifre')}"></nav>
+        </th:block>
+        <nav th:case="*" class="navbar h-nav">
+            <div class="container">
+                <a class="h-brand" th:href="@{/}">
+                    <span th:replace="~{parcalar/sayfa :: markaIkon}"></span>
+                    <span>Hastane Randevu</span>
+                </a>
+                <form th:action="@{/cikis}" method="post">
+                    <button type="submit" class="btn btn-soft btn-sm">Çıkış</button>
+                </form>
+            </div>
+        </nav>
+    </th:block>
+
+    <main id="icerik" class="container h-main h-main--narrow">
+        <a class="h-breadcrumb" th:href="@{${geriAdresi}}">&larr; Panele dön</a>
+
+        <div class="h-page-head">
+            <div>
+                <h1 class="h-page-title">Şifre Değiştir</h1>
+                <p class="h-page-sub">Hesap güvenliğiniz için mevcut şifrenizi doğrulayıp yeni şifrenizi belirleyin.</p>
+            </div>
+        </div>
+
+        <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+        <div th:replace="~{parcalar/sayfa :: hatalar}"></div>
+
+        <section class="h-card h-card-elevated">
+            <div class="h-card-head">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="h-kpi-icon h-kpi-icon--xs emerald">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </span>
+                    <div>
+                        <div class="small text-secondary lh-1">Aktif hesap</div>
+                        <div class="fw-semibold text-dark small" th:text="${oturumEposta}">kullanici@hastane.test</div>
+                    </div>
+                </div>
+                <span class="h-pill h-pill-emerald h-pill-nodot">Oturum açık</span>
+            </div>
+
+            <div class="h-card-body p-4">
+                <form th:action="@{/sifre-degistir}" method="post">
+                    <input type="hidden" name="eposta" th:value="${oturumEposta}">
+
+                    <div class="mb-3">
+                        <label for="mevcutSifreOturum" class="form-label">Mevcut şifreniz</label>
+                        <div class="h-pw-wrap">
+                            <input type="password" id="mevcutSifreOturum" name="mevcutSifre" class="form-control"
+                                   autocomplete="current-password" required autofocus>
+                            <button type="button" class="h-pw-toggle" data-pw-toggle="mevcutSifreOturum" aria-label="Şifreyi göster">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="yeniSifreOturum" class="form-label">Yeni şifre</label>
+                        <div class="h-pw-wrap">
+                            <input type="password" id="yeniSifreOturum" name="yeniSifre" class="form-control"
+                                   autocomplete="new-password" aria-describedby="kurallarOturum"
+                                   data-pw-check="pwRulesOturum" required>
+                            <button type="button" class="h-pw-toggle" data-pw-toggle="yeniSifreOturum" aria-label="Şifreyi göster">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                        <div id="kurallarOturum">
+                            <div class="h-pw-rules" id="pwRulesOturum">
+                                <span class="h-pw-rule" data-rule="len">En az 8 karakter</span>
+                                <span class="h-pw-rule" data-rule="upper">Büyük harf</span>
+                                <span class="h-pw-rule" data-rule="digit">Rakam</span>
+                                <span class="h-pw-rule" data-rule="special">Özel karakter</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="yeniSifreTekrarOturum" class="form-label">Yeni şifre (tekrar)</label>
+                        <div class="h-pw-wrap">
+                            <input type="password" id="yeniSifreTekrarOturum" name="yeniSifreTekrar" class="form-control"
+                                   autocomplete="new-password" required>
+                            <button type="button" class="h-pw-toggle" data-pw-toggle="yeniSifreTekrarOturum" aria-label="Şifreyi göster">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-end gap-2 pt-3 border-top">
+                        <a th:href="@{${geriAdresi}}" class="btn btn-soft">Vazgeç</a>
+                        <button type="submit" class="btn btn-primary px-4">Şifreyi güncelle</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</th:block>
+
+<!-- ===================== OTURUM KAPALIYKEN (GEÇİCİ ŞİFRE / KOD / GİRİŞ EKRANI) ===================== -->
+<th:block th:unless="${oturumAcik}">
+    <main class="h-auth-shell compact">
+        <section class="h-auth-panel">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="d-flex align-items-center gap-2">
+                    <span th:replace="~{parcalar/sayfa :: markaIkon}"></span>
+                    <span class="h-brand-name">Hastane Randevu</span>
+                </div>
+                <a th:href="@{/giris}" class="btn btn-soft btn-sm">Girişe dön</a>
+            </div>
+
+            <h1 class="h4 fw-bold mb-1">Yeni şifre belirleyin</h1>
+            <p class="text-secondary small mb-4">E-postanıza gelen geçici şifreyi veya 6 haneli kodu girin.</p>
+
+            <div th:if="${param.gecici != null or kip == 'gecici'}" class="h-alert h-alert-info" role="status">
+                <svg class="h-alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <div>Geçici şifreyle giriş yaptınız. Devam etmek için yeni bir şifre belirleyin.</div>
+            </div>
+            <div th:if="${param.kod != null or kip == 'kod'}" class="h-alert h-alert-info" role="status">
+                <svg class="h-alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <div>Hesabınız varsa ve etkinse e-postanıza 6 haneli bir doğrulama kodu gönderildi. Kod 15 dakika geçerlidir.</div>
+            </div>
+            <div th:replace="~{parcalar/sayfa :: hatalar}"></div>
+
+            <form th:action="@{/sifre-degistir}" method="post">
+                <input th:if="${kip != null}" type="hidden" name="kip" th:value="${kip}">
+                <div class="mb-3">
+                    <label for="eposta" class="form-label">E-posta</label>
+                    <input type="email" id="eposta" name="eposta" th:value="${eposta}" class="form-control"
+                           autocomplete="username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="mevcutSifre" class="form-label">Geçici şifre veya doğrulama kodu</label>
+                    <div class="h-pw-wrap">
+                        <input type="password" id="mevcutSifre" name="mevcutSifre" class="form-control"
+                               autocomplete="current-password" required>
+                        <button type="button" class="h-pw-toggle" data-pw-toggle="mevcutSifre" aria-label="Göster">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="yeniSifre" class="form-label">Yeni şifre</label>
+                    <div class="h-pw-wrap">
+                        <input type="password" id="yeniSifre" name="yeniSifre" class="form-control"
+                               autocomplete="new-password" aria-describedby="kurallar" data-pw-check="pwRulesDegistir" required>
+                        <button type="button" class="h-pw-toggle" data-pw-toggle="yeniSifre" aria-label="Göster">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                    <div id="kurallar">
+                        <div class="h-pw-rules" id="pwRulesDegistir">
+                            <span class="h-pw-rule" data-rule="len">En az 8 karakter</span>
+                            <span class="h-pw-rule" data-rule="upper">Büyük harf</span>
+                            <span class="h-pw-rule" data-rule="digit">Rakam</span>
+                            <span class="h-pw-rule" data-rule="special">Özel karakter</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="yeniSifreTekrar" class="form-label">Yeni şifre (tekrar)</label>
+                    <div class="h-pw-wrap">
+                        <input type="password" id="yeniSifreTekrar" name="yeniSifreTekrar" class="form-control"
+                               autocomplete="new-password" required>
+                        <button type="button" class="h-pw-toggle" data-pw-toggle="yeniSifreTekrar" aria-label="Göster">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100">Şifreyi güncelle</button>
+            </form>
+        </section>
+    </main>
+    <th:block th:replace="~{parcalar/sayfa :: betikler}"></th:block>
+</th:block>
+
+</body>
+</html>

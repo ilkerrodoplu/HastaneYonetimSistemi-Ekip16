@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Randevunun saatini değiştirme: hasta ve admin sayfaları aynı parçayı kullanır. adres: formun adresi, geri: vazgeç -->
+<section th:fragment="form(adres, geri)" class="h-card h-card-elevated">
+    <div class="h-card-body">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 rounded-3 mb-4 h-soft-panel">
+            <div>
+                <div class="fw-bold text-dark" th:text="${randevu.doktorAdi}">Uzm. Dr. Ad Soyad</div>
+                <div class="small text-secondary" th:text="${randevu.poliklinik}">Dahiliye 1</div>
+            </div>
+            <div class="text-end">
+                <div class="small text-secondary">Şu anki saat</div>
+                <div class="fw-semibold text-dark tabular-nums" th:text="${#temporals.format(randevu.baslangic, 'dd.MM.yyyy HH:mm')}">19.12.2026 10:00</div>
+            </div>
+        </div>
+
+        <form th:action="@{${adres}}" method="get" class="d-flex flex-wrap gap-2 align-items-end mb-4">
+            <div>
+                <label for="tarih" class="form-label">Yeni tarih</label>
+                <input type="date" id="tarih" name="tarih" class="form-control tabular-nums" th:value="${tarih}"
+                       th:min="${enErken}" th:max="${enGec}" data-auto-submit="true" required>
+            </div>
+            <button type="submit" class="btn btn-outline-primary">Saatleri göster</button>
+        </form>
+
+        <div th:if="${#lists.isEmpty(saatler)}" class="h-empty h-empty--alt py-4 border rounded-3">
+            <p class="fw-semibold text-dark mb-1">Bu gün için uygun saat bulunmuyor</p>
+            <p class="small mb-3">Başka bir tarih seçerek müsait saatleri kontrol edebilirsiniz.</p>
+            <a th:href="@{${geri}}" class="btn btn-soft btn-sm">Vazgeç</a>
+        </div>
+
+        <form th:unless="${#lists.isEmpty(saatler)}" th:action="@{${adres}}" method="post">
+            <fieldset class="mb-4">
+                <legend class="form-label mb-2">Uygun saatler</legend>
+                <div class="h-slots">
+                    <th:block th:each="s, i : ${saatler}">
+                        <input type="radio" class="btn-check" name="baslangic" th:id="${'saat' + i.index}"
+                               th:value="${s}" autocomplete="off" required>
+                        <label class="h-slot-label" th:for="${'saat' + i.index}"
+                               th:text="${#temporals.format(s, 'HH:mm')}">10:00</label>
+                    </th:block>
+                </div>
+            </fieldset>
+            <div class="d-flex flex-wrap justify-content-end gap-2 pt-3 border-top">
+                <a th:href="@{${geri}}" class="btn btn-soft">Vazgeç</a>
+                <button type="submit" class="btn btn-primary px-4">Saati değiştir</button>
+            </div>
+        </form>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parcalar/sayfa :: bas('Profilim')}"></head>
+<body>
+<nav th:replace="~{parcalar/sayfa :: hastaMenu('profil')}"></nav>
+<main id="icerik" class="container h-main h-main--920">
+    <div class="h-page-head">
+        <div>
+            <h1 class="h-page-title">Profilim</h1>
+            <p class="h-page-sub">Kimlik bilgilerinizi görüntüleyin ve iletişim bilgilerinizi güncelleyin.</p>
+        </div>
+    </div>
+
+    <div th:replace="~{parcalar/sayfa :: mesajlar}"></div>
+    <div th:replace="~{parcalar/sayfa :: hatalar}"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <section class="h-card h-card-elevated h-100">
+                <div class="h-card-body">
+                    <div class="d-flex align-items-center gap-3 pb-3 mb-3 border-bottom">
+                        <span class="h-avatar h-avatar--lg"
+                              th:text="${#strings.substring(hasta.ad,0,1) + #strings.substring(hasta.soyad,0,1)}">AD</span>
+                        <div>
+                            <h2 class="h5 fw-bold mb-1" th:text="${hasta.ad + ' ' + hasta.soyad}">Ad Soyad</h2>
+                            <span class="h-pill h-pill-teal h-pill-nodot tabular-nums" th:text="${hasta.hastaNo}">H00000000</span>
+                        </div>
+                    </div>
+
+                    <dl class="row gy-2 mb-3 small">
+                        <dt class="col-4 text-secondary fw-medium">E-posta</dt>
+                        <dd class="col-8 mb-0 fw-medium text-dark text-break" th:text="${hasta.eposta}">eposta</dd>
+
+                        <dt class="col-4 text-secondary fw-medium">TC kimlik no</dt>
+                        <dd class="col-8 mb-0 fw-medium text-dark tabular-nums" th:text="${tcMaskeli}">123******01</dd>
+
+                        <dt class="col-4 text-secondary fw-medium">Doğum tarihi</dt>
+                        <dd class="col-8 mb-0 fw-medium text-dark tabular-nums"
+                            th:text="${hasta.dogumTarihi != null ? #temporals.format(hasta.dogumTarihi, 'dd.MM.yyyy') : '-'}">-</dd>
+
+                        <dt class="col-4 text-secondary fw-medium">Cinsiyet</dt>
+                        <dd class="col-8 mb-0 fw-medium text-dark"
+                            th:text="${hasta.cinsiyet == 'KADIN' ? 'Kadın' : (hasta.cinsiyet == 'ERKEK' ? 'Erkek' : '-')}">-</dd>
+                    </dl>
+
+                    <div class="p-3 rounded-3 small text-secondary h-info-box">
+                        Kimlik veya e-posta bilgilerinizde düzeltme gerekiyorsa hastane yönetimine başvurabilirsiniz.
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-lg-7">
+            <section class="h-card h-card-elevated h-100">
+                <div class="h-card-head">
+                    <h2 class="h-card-title">İletişim Bilgileri</h2>
+                </div>
+                <div class="h-card-body">
+                    <form th:action="@{/hasta/profil}" method="post">
+                        <div class="mb-3">
+                            <label for="telefon" class="form-label">Telefon</label>
+                            <input type="tel" id="telefon" name="telefon" th:value="${telefon}" class="form-control"
+                                   maxlength="20" placeholder="05XX XXX XX XX" autocomplete="tel">
+                        </div>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label for="adres" class="form-label mb-0">Adres</label>
+                                <span id="adresSayac" class="small text-secondary tabular-nums">0 / 500</span>
+                            </div>
+                            <textarea id="adres" name="adres" class="form-control" rows="4" maxlength="500"
+                                      autocomplete="street-address" data-char-count="adresSayac"
+                                      th:text="${adres}"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Değişiklikleri kaydet</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{parcalar/sayfa :: alt}"></th:block>
+</body>
+</html>
